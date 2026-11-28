@@ -228,16 +228,23 @@ def create_board(rows: int, cols:int) -> list[list[int]]:
     """Crea una matriu ROWS x COLS inicialitzada amb zeros."""
     board = []
     for _ in range(rows):
-        board.append([0]*cols)
+        board.append([0]*cols) # Crea una llista nova de "cols" zeros i l'afegeix com una fila nova.
         return board
 
 def get_free_row(board: list[list[int]], col: int) -> int:
     """Retorna la fila lliure més baixa de la columna 'col', o retorna -1 si està plena"""
-    rows = len(board)
-    for row in range(rows-1,-1,-1):
+    rows = len(board) # Mira quantes files té el tauler
+    for row in range(rows-1,-1,-1): # Recorre les files de baix a dalt
         if board[row][col] == 0:
             return row
     return -1
+
+def is_board_full(board: list[list[int]]) -> int:
+    """Detecta empats. Retorna True si no queda cap espai lliure a la fila superior"""
+    for cell in board[0]:
+        if cell == 0:
+            return False
+    return True
 
 
 # ========================================
