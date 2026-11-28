@@ -224,6 +224,13 @@ def paint_piece_demo(col):
     print(f"col:{col}, row:{rand_row}, color:{rand_color}")
     place_piece(col, rand_row, rand_color)
 
+def create_board(rows: int, cols:int) -> list[list[int]]:
+    """Crea una matriu ROWS x COLS inicialitzada amb zeros."""
+    board = []
+    for _ in range(rows):
+        board.append([0]*cols)
+        return board
+
 
 
 # ========================================
