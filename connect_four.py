@@ -231,6 +231,13 @@ def create_board(rows: int, cols:int) -> list[list[int]]:
         board.append([0]*cols)
         return board
 
+def get_free_row(board: list[list[int]], col: int) -> int:
+    """Retorna la fila lliure més baixa de la columna 'col', o retorna -1 si està plena"""
+    rows = len(board)
+    for row in range(rows-1,-1,-1):
+        if board[row][col] == 0:
+            return row
+    return -1
 
 
 # ========================================
