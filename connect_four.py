@@ -207,6 +207,28 @@ def read_color(prompt: str) -> tuple[int, int, int]:
     blue = read_int_in_range_w_default(f"Introdueix el tercer component de color de {prompt}",0,255,0)
     return red,green,blue
 
+def show_message(screen: pygame.Surface,message: str,backg_col, foreg_col, show_time_ms) -> None:
+    """Reutilitzada i adaptada del Lab 2. Mostra 'message' centrat a la pantalla"""
+    # Choose font and text color
+    font = pygame.font.Font(None, 72) # Font predeterminada de pygame, tamany: 72
+    lines = message.split("\n") # Divideix el missatge en línies a través d'una llista de línies per poder mostrar-lo a la pantalla
+    line_height = font.get_linesize() # Calcula quant ocupa cada línia de text
+
+    screen.fill(backg_col)
+
+    total_height = line_height*len(lines) # Alçada que ocuparan totes les línies
+    start_y = (HEIGHT - total_height) // 2 # Coordenada on començarà la primera línia (aixi queda centrat)
+
+    for i,line in enumerate(lines):
+        text = font.render(line,True,foreg_col)
+        rect = text.get_rect(
+            center =(WIDTH//2, # Centre X: centre de la pantalla 
+                     start_y + i*line_height + line_height//2) # Centre Y: posició inicial + desplaçament de la linia actual + meitat de la seva alçada
+        )
+        screen.blit(text, rect) 
+    
+    pygame.display.flip()
+    pygame.time.wait(show_time_ms) # El temps que surt el missatge
 # ==============================================
 # Part 2: Lògica del joc (es crida des del bucle principal)
 
@@ -327,7 +349,7 @@ def choose_smart_move(board: list[list[int]], machine: int, human: int) -> int:
     
         return best_col
 
-def apply_move(board:list[list[int]], col: int, player, int, color: tuple) -> tuple[bool,bool]:
+def apply_move(board:list[list[int]], col: int, player: int, colors: tuple) -> tuple[bool,bool]:
     """Aquesta funció coloca una fitxa a 'col' si hi ha espai disponible. Retorna (moviment_valid, partida_acabada)"""
     row = get_free_row(board, col)
     if row == -1:
@@ -335,7 +357,7 @@ def apply_move(board:list[list[int]], col: int, player, int, color: tuple) -> tu
         return False, False
     
     board[row][col] = player
-    place_piece(col,row,color)
+    place_piece(col,row,colors)
 
     if check_winner(board,player) == True:
         print(f"El jugador {player} ha guanyat!")
@@ -471,7 +493,8 @@ def main():
         else:
             col = choose_dumb_move(board)
 
-        _, game_over = apply_move(board,col,2,colors[1]) # Ignorem el primer valor retornat de apply_move ja que sabem que el moviment segur que és vàlid 
+        _, game_over = apply_move(board,col,2,colors[1]) # Ignorem el primer valor retornat de apply_move ja que sabem que el moviment segur que és vàlid i coloca la fitxa
+        print(f"Fitxa colocada de la màquina a la columna {col+1}.")
         if game_over:
             running = False
         else:
@@ -488,8 +511,43 @@ def main():
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             col = handle_mouse_click(event.pos) # retorna el número de columna o None
             if col is not None: # el/la jugador/a ha clicat triant una columna
+                valid, game_over = apply_move(board,col,current_player, colors[current_player - 1]) # Coloca la fitxa del jugador actual (si el moviment es vàlid) El jugador 1 té l'index 0, i el 2 té l'index 1 a les llistes.
+                if valid:
+                    print(f"Fitxa colocada del jugador {current_player} a la columna {col+1}.") # Imprimeix un missatge conforme s'ha completat el moviment
+                    if game_over == True:
+                        pygame.time.wait(1500) # Deixa un segon i mig per veure el moviment
+                        # Detecta si ha s'ha acabat el joc perquè ha guanyat un jugador o un altre o és un empat, en funció d'això mostra un missatge o un altre
+                        if check_winner(board,current_player) == True:
+                            msg = f"Game Over!\nHa guanyat el jugador {current_player}"
+                        else:
+                            msg = f"Game Over!\nEmpat!"
+                        show_message(screen,msg, BG, WHITE ,2000) # Missatge a la pantalla de game over
+                        running = False # Para el joc
 
-
+                    elif vs_machine == True:
+                        pygame.time.wait(500) # Deixem un moment perquè el moviment sembli natural
+                        # Selecciona la columna on la maquina posarà la fitxa
+                        if smart_ai == True:
+                            ai_col = choose_smart_move(board,2,1)  
+                        else:
+                            ai_col = choose_dumb_move(board)
+                        _, game_over = apply_move(board, ai_col, 2, colors[1]) # aplica el moviment
+                        print(f"Fitxa colocada de la màquina a la columna {ai_col+1}.")
+                        # Detecta si s'ha acabat el joc perquè ha guanyat la màquina o és un empat. En funció d'això mostra un missatge o un altre
+                        if game_over == True:
+                            pygame.time.wait(1500)
+                            if check_winner(board,2) == True:
+                                msg = f"Game Over!\nHa guanyat la màquina"
+                            else:
+                                msg = f"Game Over!\nEmpat!"
+                            show_message(screen,msg, BG, WHITE ,2000)
+                            running = False
+                    # Si no s'acaba la partida, canvia el torn
+                    else:
+                        if current_player == 1: 
+                            current_player = 2
+                        else:
+                            current_player = 1
 
 
 
@@ -499,7 +557,6 @@ def main():
                 # troba la fila lliure més baixa d'aquesta columna
                 # actualitza l'estat del tauler (tenint en compte quin jugador juga)
                 # crida place_piece() per pintar la nova fitxa
-                paint_piece_demo(col) # crida place_piece() aquí només per a la demo
                 # detecta si hi ha 4 en línia -> si el joc ha acabat -> running = False
                 # si no ha acabat, si vs_machine fes el moviment de la màquina, altrament canvia de jugador (1<->2)
 
