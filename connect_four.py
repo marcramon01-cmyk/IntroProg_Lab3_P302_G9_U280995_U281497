@@ -186,7 +186,7 @@ def read_color(prompt: str) -> tuple[int, int, int]:
 def show_message(screen: pygame.Surface,message: str,backg_col, foreg_col, show_time_ms) -> None:
     """Reutilitzada i adaptada del Lab 2.
     - Mostra un missatge de text centrat a la pantalla de pygame durant un temps determinat (show_time_ms).
-    Accepta salts de línia (\n) separant el text en una llista de línies i calculant l'alçada total
+    Accepta salts de línia (\\n) separant el text en una llista de línies i calculant l'alçada total
     perquè tot el bloc quedi centrat tant horitzontalment com verticalment sobre el color de fons.
     """
     # Choose font and text color
