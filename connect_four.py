@@ -215,9 +215,8 @@ def read_color(prompt: str) -> tuple[int, int, int]:
 
 
 def paint_piece_demo(col):
-    """ Aquest codi només mostra com fer servir place_piece()
-    place_piece() dibuixa una fitxa d'un color determinat en una posició donada (col i row)
-    En aquesta demo només fem servir valors aleatoris (modifica-ho/elimina-ho!)"""
+    " Aquest codi només mostra com fer servir place_piece() place_piece() dibuixa una fitxa d'un color determinat en una posició donada (col i row)
+    "En aquesta demo només fem servir valors aleatoris (modifica-ho/elimina-ho!)"
     
     rand_row = randint(0,ROWS-1) # fila aleatòria
     rand_color = (randint(0,255),randint(0,255),randint(0,255)) # color aleatori
@@ -225,14 +224,14 @@ def paint_piece_demo(col):
     place_piece(col, rand_row, rand_color)
 
 def create_board(rows: int, cols:int) -> list[list[int]]:
-    """Crea una matriu ROWS x COLS inicialitzada amb zeros."""
+    "Crea una matriu ROWS x COLS inicialitzada amb zeros."
     board = []
     for _ in range(rows):
         board.append([0]*cols) # Crea una llista nova de "cols" zeros i l'afegeix com una fila nova.
         return board
 
 def get_free_row(board: list[list[int]], col: int) -> int:
-    """Retorna la fila lliure més baixa de la columna 'col', o retorna -1 si està plena"""
+    "Retorna la fila lliure més baixa de la columna 'col', o retorna -1 si està plena"
     rows = len(board) # Mira quantes files té el tauler
     for row in range(rows-1,-1,-1): # Recorre les files de baix a dalt
         if board[row][col] == 0:
@@ -240,14 +239,14 @@ def get_free_row(board: list[list[int]], col: int) -> int:
     return -1
 
 def is_board_full(board: list[list[int]]) -> int:
-    """Detecta empats. Retorna True si no queda cap espai lliure a la fila superior"""
+    "Detecta empats. Retorna True si no queda cap espai lliure a la fila superior"
     for cell in board[0]:
         if cell == 0:
             return False
     return True
 
 def check_winner(board: list[list[int]], player: int) -> bool:
-    """Comprova si 'player' té 4 fitxes en línia (horitzontal, vertical o diagonal)."""
+    "Comprova si 'player' té 4 fitxes en línia (horitzontal, vertical o diagonal)."
     rows = len(board)
     cols = len(board[0])
     
@@ -276,6 +275,72 @@ def check_winner(board: list[list[int]], player: int) -> bool:
                 return True
 
     return False
+
+#funcions en relació a l'estrategiua que utilitza la màquina
+
+def get_valid_columns(board: list[list[int]])->list[int]:
+    "Retorna una llista amb els índexs de les columnes que encara tenen espai."
+    valid = []
+    for c in range(len(board[0])):
+        if get_free_row(board, c) != -1:
+            valid.append(c)
+    return valid
+
+def choose_dumb_move(board: list[list[int]])->int:
+    "Tria una columna vàlida a l'atzar."
+    valid_cols = get_valid_columns(board)
+    return valid_cols[randint(0, len(valid_cols) - 1)]
+
+def choose_smart_move(board: list[list[int]], machine: int, human: int) -> int:
+    valid_cols=get_valid_colums(board)
+
+    for col in valid_cols:                             "Comprovar si la màquina és capaç de guanya el torn"
+        row = get_free_row(board, col)
+        board[row][col] = machine
+        wins = check_winner(board, machine)
+        board[row][col] = 0  # Desfem la simulació
+        if wins:
+            return col
+            
+        for col in valid_cols:                           "Comprovar si l'huma és capaç de guanyar el proper torn i bloquejar-lo"
+        row = get_free_row(board, col)
+        board[row][col] = human
+        human_wins = check_winner(board, human)
+        board[row][col] = 0
+        if human_wins:
+            return col
+        safe_cols = []
+
+        for col in valid_cols:                               "Filtrar columnes que siguin segures, és a dir, que no es regalin victòries a l'humà"
+            row = get_free_row(board, col)
+            board[row][col] = machine
+            gives_win = False
+            if row - 1 >= 0:
+                board[row - 1][col] = human
+                gives_win = check_winner(board, human)
+                board[row - 1][col] = 0
+            board[row][col] = 0
+            if not gives_win:
+                safe_cols.append(col)
+    
+        candidates = safe_cols if len(safe_cols) > 0 else valid_cols
+
+        center = len(board[0]) // 2                     "Prioritzar sempre les columnes del centre"
+        best_col = candidates[0]
+        best_dist = abs(best_col - center)
+        for col in candidates:
+            dist = abs(col - center)
+            if dist < best_dist:
+                best_dist = dist
+                best_col = col
+    
+        return best_col
+
+
+
+
+
+
 # ========================================
 # Funcions d'ajuda per a la vista — No cal canviar res
 # ========================================
