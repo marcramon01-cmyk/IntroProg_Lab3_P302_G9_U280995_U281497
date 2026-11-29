@@ -232,7 +232,7 @@ def create_board(rows: int, cols:int) -> list[list[int]]:
         return board
 
 def get_free_row(board: list[list[int]], col: int) -> int:
-    """Retorna la fila lliure més baixa de la columna 'col', o retorna -1 si està plena"""
+    """Retorna la fila lliure més baixa de la columna 'col' per posar la fitxa, o retorna -1 si està plena"""
     rows = len(board) # Mira quantes files té el tauler
     for row in range(rows-1,-1,-1): # Recorre les files de baix a dalt
         if board[row][col] == 0:
