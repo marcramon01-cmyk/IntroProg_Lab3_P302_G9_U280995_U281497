@@ -90,23 +90,11 @@ screen = None   # per a pygame
 
 # Part 1: Configuració (es crida abans d'iniciar el bucle principal)
 def get_config():
-    """ PENDENT ALUMNES: Actualment NO FA RES. Hauria de preguntar a l'usuari si vol modificar condicions, com ara:
-    - 2 humans o humà vs màquina
-    - colors dels 2 jugadors
-    - mida del tauler (opcional)
-    - qualsevol altra cosa que vulguis... (opcional)
-        
-    Ha de retornar allò que hagi canviat (NO utilitzeu variables globals)
-
-    Esteu MOLT animats a reutilitzar funcions del laboratori 2, sempre que sigui possible, com ara:
-    * ask_yes_no()
-    * read_int_in_range()
-    * read_int_in_range_w_default()
-    * change_colors()
-    * read_color()
+    """ S'executa abans d'iniciar la finestra del joc per configurar la partida des de la consola.
+    Pregunta a l'usuari si vol jugar contra un altre jugador o contra la màquina, el nivell de dificultat
+    en cas de jugar contra la màquina (aleatori o intel·ligent) i si vol personalitzar els colors de les
+    fitxes. Retorna tots aquests paràmetres perquè els utilitzi main(). 
     """
-
-    # PENDENT: afegeix tot el codi necessari
 
     # Mode: 2 jugadors o contra la màquina
     mode = read_int_in_range_w_default("Tria el mode de joc: 1 per 2 jugadors, 2 per jugar contra la màquina",1,2,1)
@@ -129,6 +117,12 @@ def get_config():
 # defineix aquí totes les funcions addicionals que calguin per a la configuració
 # mantén-ho net, clar i ben estructurat
 def ask_yes_no(prompt: str) -> bool:
+    """Reutilitzada del Lab 2. 
+    - Fa una pregunta de si/no a l'usuari i retorna el valor booleà corresponent (True o False) 
+    Accepta y/yes per 'Sí', i n/no per 'No' A més a més, es pot introduïr la resposta en majúscula
+    i la funció ho converteix a minúscules perquè ho pugui llegir correctament. Comprova si introdueïx 
+    una altra cosa, ja siguin altres lletres o números.  
+    """
     while True:
         try:
             pregunta_si_no = input(f"{prompt} (y/yes/n/no): ") # Demana un input a l'usuari i li diu les respostes permeses
@@ -144,37 +138,10 @@ def ask_yes_no(prompt: str) -> bool:
             print("Si us plau, contesta y/n.")                 
                 
 def read_int_in_range_w_default(prompt: str, low: int, high: int, default_val: int) -> int:
-    """ Advanced/alternate more user-friendly version of read_int_in_range().
-    Works like the basic version, but adds support for a *default value*.
-    You can do it as a substitute, but we recommend you to start with the basic one
-
-    If the user simply presses ENTER without typing anything,
-    the function immediately returns `default_val` **without asking again**.
-
-    Behavior summary:
-      - Ask the user for an integer in the range [low, high].
-      - If the user enters a valid number, return it.
-      - If the user presses ENTER directly, return `default_val`.
-      - If the user enters text or an out-of-range number, print an error
-        message and repeat the question.
-
-    Parameters
-    ----------
-    prompt : str
-        Message shown to the user before input.
-    low : int
-        Minimum allowed integer value.
-    high : int
-        Maximum allowed integer value.
-    default_val : int
-        Value returned when the user presses ENTER without typing anything.
-        It should be inside the range [low, high].
-        Take the value from the CONSTANT defined at the beginning
-
-    Returns
-    -------
-    int
-        The integer entered by the user, or `default_val` if the user pressed ENTER.
+    """Reutilitzada del Lab 2.
+    - Demana a l'usuari un nombre enter dins d'un rang determinat (entre low i high) i el retorna.
+    Si l'usuari prem ENTER sense escriure res, retorna directament el valor predeterminat (default_val).
+    També comprova errors si s'introdueix text o un número fora del rang permès, i torna a fer la pregunta.
     """
     while True: # Bucle que no s'atura fins que retorni alguna cosa (que es compleixi alguna condició)
         try:
@@ -192,7 +159,11 @@ def read_int_in_range_w_default(prompt: str, low: int, high: int, default_val: i
             print("La entrada no és vàlida. Si us plau, introdueix un nombre enter.")
 
 def change_colors(default_p1: tuple, default_p2: tuple) -> tuple[tuple[int, int, int], tuple[int, int, int]]:
-    """Pregunta si vol canviar els colors de les fitxes dels dos jugadors."""
+    """Reutilitzada i adaptada del Lab 2.
+    - Pregunta a l'usuari si vol canviar els colors predeterminats de les fitxes dels dos jugadors.
+    Si respon que no, retorna els colors per defecte (vermell i groc). Si respon que sí, crida la funció
+    read_color() per demanar el color RGB de cada jugador i retorna les dues tuples resultants.
+    """
     if ask_yes_no("Vols canviar els colors?") == False: # Si no s'obre el menú, s'assigna els valors predeterminats default_p1 i default_p2
         return default_p1, default_p2
 
@@ -202,13 +173,22 @@ def change_colors(default_p1: tuple, default_p2: tuple) -> tuple[tuple[int, int,
     return color_p1, color_p2
 
 def read_color(prompt: str) -> tuple[int, int, int]:
+    """Reutilitzada del Lab 2.
+    - Demana a l'usuari els tres components d'un color en format RGB (vermell, verd i blau), cadascun
+    amb un valor enter entre 0 i 255 mitjançant read_int_in_range_w_default(). Retorna una tupla amb
+    els tres valors (red, green, blue) perquè pygame pugui pintar la fitxa.
+    """
     red = read_int_in_range_w_default(f"Introdueix el primer component de color de {prompt}",0,255,0)
     green = read_int_in_range_w_default(f"Introdueix el segon component de color {prompt}",0,255,0)
     blue = read_int_in_range_w_default(f"Introdueix el tercer component de color de {prompt}",0,255,0)
     return red,green,blue
 
 def show_message(screen: pygame.Surface,message: str,backg_col, foreg_col, show_time_ms) -> None:
-    """Reutilitzada i adaptada del Lab 2. Mostra 'message' centrat a la pantalla"""
+    """Reutilitzada i adaptada del Lab 2.
+    - Mostra un missatge de text centrat a la pantalla de pygame durant un temps determinat (show_time_ms).
+    Accepta salts de línia (\n) separant el text en una llista de línies i calculant l'alçada total
+    perquè tot el bloc quedi centrat tant horitzontalment com verticalment sobre el color de fons.
+    """
     # Choose font and text color
     font = pygame.font.Font(None, 72) # Font predeterminada de pygame, tamany: 72
     lines = message.split("\n") # Divideix el missatge en línies a través d'una llista de línies per poder mostrar-lo a la pantalla
@@ -237,14 +217,18 @@ def show_message(screen: pygame.Surface,message: str,backg_col, foreg_col, show_
 
 
 def create_board(rows: int, cols:int) -> list[list[int]]:
-    "Crea una matriu ROWS x COLS inicialitzada amb zeros."
+    """Crea una matriu de mida ROWS x COLS inicialitzada amb zeros.
+    Inicialitza totes les caselles amb un 0 per indicar que estan buides
+    al començament de la partida.
+    """
     board = []
     for _ in range(rows):
         board.append([0]*cols) # Crea una llista nova de "cols" zeros i l'afegeix com una fila nova.
     return board
 
 def get_free_row(board: list[list[int]], col: int) -> int:
-    "Retorna la fila lliure més baixa de la columna 'col', o retorna -1 si està plena"
+    """Retorna la fila lliure més baixa de la columna 'col', o retorna -1 si està plena"
+    (simula la gravetat)"""
     rows = len(board) # Mira quantes files té el tauler
     for row in range(rows-1,-1,-1): # Recorre les files de baix a dalt
         if board[row][col] == 0:
@@ -252,14 +236,18 @@ def get_free_row(board: list[list[int]], col: int) -> int:
     return -1
 
 def is_board_full(board: list[list[int]]) -> bool:
-    "Detecta empats. Retorna True si no queda cap espai lliure a la fila superior"
+    """Comprova si el tauler està ple per detectar empats. 
+    Retorna True si no queda cap espai lliure a la fila superior de la columna seleccionada"""
     for cell in board[0]:
         if cell == 0:
             return False
     return True
 
 def check_winner(board: list[list[int]], player: int) -> bool:
-    """Comprova si 'player' té 4 fitxes en línia (horitzontal, vertical o diagonal)."""
+    """Comprova si el jugador 'player' té 4 fitxes en línia 
+    (horitzontal, vertical o diagonal ascendent i descendent).
+    Si hi ha guanyador retorna True.
+    """
     rows = len(board)
     cols = len(board[0])
     
@@ -292,7 +280,9 @@ def check_winner(board: list[list[int]], player: int) -> bool:
 # Funcions en relació a l'estrategia que utilitza la màquina
 
 def get_valid_columns(board: list[list[int]])->list[int]:
-    "Retorna una llista amb els índexs de les columnes que encara tenen espai."
+    """Recorre totes les columnes del tauler i comprova quines encara tenen almenys una casella lliure.
+    Retorna una llista amb els índexs de les columnes on es poden posar fitxes.
+    """
     valid = []
     for c in range(len(board[0])):
         if get_free_row(board, c) != -1:
@@ -300,11 +290,14 @@ def get_valid_columns(board: list[list[int]])->list[int]:
     return valid
 
 def choose_dumb_move(board: list[list[int]])->int:
-    "Tria una columna vàlida a l'atzar."
+    """Estratègia bàsica de la màquina. Obté la llista de columnes utilitzant get_valid_columns. 
+    Tria una totalment aleatòria utiilitzant randint i retorna l'índex de la columna escollida. """
     valid_cols = get_valid_columns(board)
     return valid_cols[randint(0, len(valid_cols) - 1)]
 
 def choose_smart_move(board: list[list[int]], machine: int, human: int) -> int:
+    """Estratègia avançada de la màquina, decideix la millor columna per tirar.
+    Segueix un ordre de prioritats simulant jugades."""
     valid_cols= get_valid_columns(board)
 
     for col in valid_cols:                             # Comprovar si la màquina és capaç de guanyar el torn
@@ -350,7 +343,8 @@ def choose_smart_move(board: list[list[int]], machine: int, human: int) -> int:
         return best_col
 
 def apply_move(board:list[list[int]], col: int, player: int, colors: tuple) -> tuple[bool,bool]:
-    """Aquesta funció coloca una fitxa a 'col' si hi ha espai disponible. Retorna (moviment_valid, partida_acabada)"""
+    """Aquesta funció coloca una fitxa a 'col' si hi ha espai disponible. 
+    Retorna (moviment_valid, partida_acabada)"""
     row = get_free_row(board, col)
     if row == -1:
         print("Columna plena! Tria una altra columna")
@@ -452,17 +446,12 @@ def handle_mouse_click(mouse_pos):
 # =========================
 
 def main():
-    """PENDENT ALUMNES: Haureu d'afegir coses aquí, 
-    per a la configuració d'usuari (abans del bucle principal)
-    i per gestionar tota la lògica del joc (dins del bucle principal) """
+    """Funció principal que coordina tota la partida.
+    - Primer obté la configuració que pot ser personalitzada per l'usuari, crea el tauler, decideix qui comença i inicialitza la finestra de pygame.
+    - Després gestiona el bucle principal esperant clics del ratolí, aplicant els moviments dels jugadors / màquina, canviant els torns i detecta
+    quan guanya algú o hi ha un empat.
+    """
     global screen
-
-    # PENDENT: Defineix algunes variables abans d'iniciar pygame, com ara ...
-    # board         # crea una matriu COLSxROWS plena de zeros
-    # vs_machine    # booleà
-    # ..... 
-    # fes qualsevol configuració necessària, entrada d'usuari, etc.
-    # pots preguntar opcions com colors, 2 o 1 jugadors, etc.
     
     vs_machine, smart_ai, color_p1 , color_p2 = get_config() # Assignem els valors de get_config
     board = create_board(ROWS,COLS) # Creem la matriu 
@@ -515,7 +504,7 @@ def main():
                 if valid:
                     print(f"Fitxa colocada del jugador {current_player} a la columna {col+1}.") # Imprimeix un missatge conforme s'ha completat el moviment
                     if game_over == True:
-                        pygame.time.wait(1500) # Deixa un segon i mig per veure el moviment
+                        pygame.time.wait(2500) # Deixa dos segons i mig per veure el moviment
                         # Detecta si ha s'ha acabat el joc perquè ha guanyat un jugador o un altre o és un empat, en funció d'això mostra un missatge o un altre
                         if check_winner(board,current_player) == True:
                             msg = f"Game Over!\nHa guanyat el jugador {current_player}"
@@ -535,7 +524,7 @@ def main():
                         print(f"Fitxa colocada de la màquina a la columna {ai_col+1}.")
                         # Detecta si s'ha acabat el joc perquè ha guanyat la màquina o és un empat. En funció d'això mostra un missatge o un altre
                         if game_over == True:
-                            pygame.time.wait(1500)
+                            pygame.time.wait(2500) 
                             if check_winner(board,2) == True:
                                 msg = f"Game Over!\nHa guanyat la màquina"
                             else:
@@ -548,22 +537,6 @@ def main():
                             current_player = 2
                         else:
                             current_player = 1
-
-
-
-
-                # PENDENT ALUMNES:
-                # comprova si la columna té espai lliure
-                # troba la fila lliure més baixa d'aquesta columna
-                # actualitza l'estat del tauler (tenint en compte quin jugador juga)
-                # crida place_piece() per pintar la nova fitxa
-                # detecta si hi ha 4 en línia -> si el joc ha acabat -> running = False
-                # si no ha acabat, si vs_machine fes el moviment de la màquina, altrament canvia de jugador (1<->2)
-
-                # AIXÒ SÓN NOMÉS PISTES, L'ORDRE POT SER DIFERENT
-                # PERÒ FES-HO TOT D'UNA MANERA BEN ESTRUCTURADA
-                # DEFINEIX I TRUCA TANTES FUNCIONS COM CONSIDERIS CONVENIENT
-
 
     pygame.quit()
     sys.exit(0)
