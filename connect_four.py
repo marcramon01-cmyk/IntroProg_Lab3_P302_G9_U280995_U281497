@@ -300,47 +300,54 @@ def choose_smart_move(board: list[list[int]], machine: int, human: int) -> int:
     Segueix un ordre de prioritats simulant jugades."""
     valid_cols= get_valid_columns(board)
 
-    for col in valid_cols:                             # Comprovar si la màquina és capaç de guanyar el torn
+    # 1. Comprovar si la màquina pot guanyar en aquest torn
+    for col in valid_cols:
         row = get_free_row(board, col)
         board[row][col] = machine
         wins = check_winner(board, machine)
         board[row][col] = 0  # Desfem la simulació
         if wins:
             return col
-            
-        for col in valid_cols:                           # Comprovar si l'huma és capaç de guanyar el proper torn i bloquejar-lo
-            row = get_free_row(board, col)
-            board[row][col] = human
-            human_wins = check_winner(board, human)
-            board[row][col] = 0
-            if human_wins:
-                return col
-            safe_cols = []
+        
+    # Comprovar si l'huma és capaç de guanyar el proper torn i bloquejar-lo    
+    for col in valid_cols:                          
+        row = get_free_row(board, col)
+        board[row][col] = human
+        human_wins = check_winner(board, human)
+        board[row][col] = 0
+        if human_wins:
+            return col
+        
+    # 3. Filtrar columnes segures (que no regalin la victòria a l'humà a sobre)    
+    safe_cols = []
+    for col in valid_cols:                               
+        row = get_free_row(board, col)
+        board[row][col] = machine
+        gives_win = False
+        if row - 1 >= 0:
+            board[row - 1][col] = human
+            gives_win = check_winner(board, human)
+            board[row - 1][col] = 0
+        board[row][col] = 0
+        if not gives_win:
+            safe_cols.append(col)
 
-        for col in valid_cols:                               # Filtrar columnes que siguin segures, és a dir, que no es regalin victòries a l'humà
-            row = get_free_row(board, col)
-            board[row][col] = machine
-            gives_win = False
-            if row - 1 >= 0:
-                board[row - 1][col] = human
-                gives_win = check_winner(board, human)
-                board[row - 1][col] = 0
-            board[row][col] = 0
-            if not gives_win:
-                safe_cols.append(col)
-    
-        candidates = safe_cols if len(safe_cols) > 0 else valid_cols
+    if len(safe_cols) > 0:
+        candidates = safe_cols
+    else:
+        candidates = valid_cols
 
-        center = len(board[0]) // 2                     # Prioritzar sempre les columnes del centre
-        best_col = candidates[0]
-        best_dist = abs(best_col - center)
-        for col in candidates:
-            dist = abs(col - center)
-            if dist < best_dist:
-                best_dist = dist
-                best_col = col
-    
-        return best_col
+    # Prioritzar sempre les columnes del centre
+    center = len(board[0]) // 2                     
+    best_col = candidates[0]
+    best_dist = abs(best_col - center)
+    for col in candidates:
+        dist = abs(col - center)
+        if dist < best_dist:
+            best_dist = dist
+            best_col = col
+
+    return best_col
 
 def apply_move(board:list[list[int]], col: int, player: int, colors: tuple) -> tuple[bool,bool]:
     """Aquesta funció coloca una fitxa a 'col' si hi ha espai disponible. 
