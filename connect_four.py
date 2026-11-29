@@ -246,7 +246,36 @@ def is_board_full(board: list[list[int]]) -> int:
             return False
     return True
 
+def check_winner(board: list[list[int]], player: int) -> bool:
+    """Comprova si 'player' té 4 fitxes en línia (horitzontal, vertical o diagonal)."""
+    rows = len(board)
+    cols = len(board[0])
+    
+    for r in range(rows):              "horitzontal"
+        for c in range(cols - 3):
+            if (board[r][c] == player and board[r][c + 1] == player and
+                board[r][c + 2] == player and board[r][c + 3] == player):
+                return True
+                    
+    for r in range(rows - 3):              "vertical"
+        for c in range(cols):
+            if (board[r][c] == player and board[r + 1][c] == player and
+                board[r + 2][c] == player and board[r + 3][c] == player):
+                return True
+                    
+    for r in range(rows - 3):               "diagonal descendent(\)"
+        for c in range(cols - 3):
+            if (board[r][c] == player and board[r + 1][c + 1] == player and
+                board[r + 2][c + 2] == player and board[r + 3][c + 3] == player):
+                return True
+                    
+    for r in range(3, rows):                 "diagobnal ascendent (/)"
+        for c in range(cols - 3):
+            if (board[r][c] == player and board[r - 1][c + 1] == player and
+                board[r - 2][c + 2] == player and board[r - 3][c + 3] == player):
+                return True
 
+    return False
 # ========================================
 # Funcions d'ajuda per a la vista — No cal canviar res
 # ========================================
