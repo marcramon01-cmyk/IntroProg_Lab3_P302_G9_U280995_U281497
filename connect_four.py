@@ -214,15 +214,6 @@ def read_color(prompt: str) -> tuple[int, int, int]:
 # per mantenir-ho net, clar i ben estructurat
 
 
-def paint_piece_demo(col):
-    """ Aquest codi només mostra com fer servir place_piece() place_piece() dibuixa una fitxa d'un color determinat en una posició donada (col i row)
-    En aquesta demo només fem servir valors aleatoris (modifica-ho/elimina-ho!)"""
-    
-    rand_row = randint(0,ROWS-1) # fila aleatòria
-    rand_color = (randint(0,255),randint(0,255),randint(0,255)) # color aleatori
-    print(f"col:{col}, row:{rand_row}, color:{rand_color}")
-    place_piece(col, rand_row, rand_color)
-
 def create_board(rows: int, cols:int) -> list[list[int]]:
     "Crea una matriu ROWS x COLS inicialitzada amb zeros."
     board = []
@@ -336,9 +327,25 @@ def choose_smart_move(board: list[list[int]], machine: int, human: int) -> int:
     
         return best_col
 
+def apply_move(board:list[list[int]], col: int, player, int, color: tuple) -> tuple[bool,bool]:
+    """Aquesta funció coloca una fitxa a 'col' si hi ha espai disponible. Retorna (moviment_valid, partida_acabada)"""
+    row = get_free_row(board, col)
+    if row == -1:
+        print("Columna plena! Tria una altra columna")
+        return False, False
+    
+    board[row][col] = player
+    place_piece(col,row,color)
 
+    if check_winner(board,player) == True:
+        print(f"El jugador {player} ha guanyat!")
+        return True, True
 
+    if is_board_full(board):
+        print("Empat! El tauler està ple")
+        return True, True
 
+    return True,False
 
 
 # ========================================
@@ -435,7 +442,16 @@ def main():
     # fes qualsevol configuració necessària, entrada d'usuari, etc.
     # pots preguntar opcions com colors, 2 o 1 jugadors, etc.
     
-    vs_machine, smart_ai, color_p1 , color_p2 = get_config() 
+    vs_machine, smart_ai, color_p1 , color_p2 = get_config() # Assignem els valors de get_config
+    board = create_board(ROWS,COLS) # Creem la matriu 
+    colors = (color_p1, color_p2) 
+
+    # Decidim aleatòriament qui comença
+    current_player = randint(1,2)
+    if vs_machine and current_player == 2:
+        print("Comença la màquina")
+    else:
+        print(f"Comença el jugador {current_player}")
                 
     # inici de pygame — No cal tocar res aquí
     pygame.init()
@@ -445,7 +461,24 @@ def main():
     pygame.event.set_allowed([pygame.QUIT, pygame.MOUSEBUTTONDOWN])
     draw_board() # el tauler es dibuixa a l'inici
 
-    running = True
+
+    running = True # Comença la partida
+    
+    # Si comença la màquina, fa el seu primer moviment abans d'esperar un clic
+    if vs_machine and current_player == 2:
+        if smart_ai == True:
+            col = choose_smart_move(board,2,1)
+        else:
+            col = choose_dumb_move(board)
+
+        _, game_over = apply_move(board,col,2,colors[1]) # Ignorem el primer valor retornat de apply_move ja que sabem que el moviment segur que és vàlid 
+        if game_over:
+            running = False
+        else:
+            current_player = 1 
+
+
+    
     while running:
         event = pygame.event.wait()  # espera bloquejant fins que arribi un esdeveniment
         # només considerem 2 esdeveniments: QUIT (tancar la finestra) i 
@@ -455,6 +488,11 @@ def main():
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             col = handle_mouse_click(event.pos) # retorna el número de columna o None
             if col is not None: # el/la jugador/a ha clicat triant una columna
+
+
+
+
+
 
                 # PENDENT ALUMNES:
                 # comprova si la columna té espai lliure
