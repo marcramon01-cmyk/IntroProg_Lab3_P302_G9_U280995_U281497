@@ -4,33 +4,46 @@
 
 
 # Visió general del projecte
-L'objectiu del projecte éscol·locar 4 fitxes consecutives del mateix color en una mateixa línia, que pot ser tan horitzontal com vetical com diagonal. el nostre joc presenta dues  modalitats: jugar contra  un altre jugador o contra la màquina (amb diferents dificultats: bàsic i intel·ligent).
+L'objectiu del projecte és col·locar 4 fitxes consecutives del mateix color en una mateixa línia, que pot ser tan horitzontal com vetical com diagonal. El nostre joc presenta dues  modalitats: jugar contra  un altre jugador o contra la màquina (amb diferents dificultats: bàsic i intel·ligent).
 
-## Funció get_config
-Aquesta funció s'executa al principi del programa i pregunta amb la funció ask_yes_no si es vol obrir el menú. Si no vol, s'assignen els valors per defecte. Si l'usuari respon que si, recull els valors personalitzats per l'usuari a través de la funció read_int_in_range_w_default i els assigna pel joc.
-
-## Funció change_colors
-Aquesta funció és la segona i última que demana inputs a l'usuari i serveix per escollir el color del fons del joc i de les fitxes. També s'executa al principi del programa. De nou li dona la opció d'escollir o no.
-Si escull que sí, la funció crida a una altra funció read_color per preguntar els colors. Una altra vegada utilitza les funcions ask_yes_no i read_int_in_range_w_default.
-
-Les dues funcions es basen en preguntar inputs amb les funcions ask_yes_no i read_int_in_range_w_default, que retornen un booleà i comproven que el valor estigui dins de l'interval permès, respectivament. D'aquesta manera i reutilitzant aquestes funcions, queda un codi net i sense línies de més innecessàries.
-
-La resta de funcions serveixen perquè funcioni el joc funcioni, que explicarem a la secció Implementació de decisions importants. Els valors que fan que el joc funcioni s'emmagatzemen en variables dins del bucle main() i es passen com a paràmetres a les funcions que ho requereixen.
+La resta de funcions serveixen perquè el joc funcioni, que explicarem a la secció Implementació de decisions importants. Els valors que fan que el joc funcioni s'emmagatzemen en variables dins del bucle main() i es passen com a paràmetres a les funcions que ho requereixen.
 
 # Implementació de decisions importants
-La implementació de desicions importantds del nostre treball es podria dividir en 4 seccions: una part inicial, una altre de la lògica del taulell, una altre de l'estratègia de la màquina i, finalment, el bucle main que controla tot el funcionament de tot el joc:
+La implementació de decisions importants del nostre treball es podria dividir en 4 seccions: una part inicial d'adaptació, una altre de la lògica del taulell, una altre de l'estratègia de la màquina i, finalment, el bucle main que controla tot el funcionament de tot el joc.
 
-Pel que fa la part inicial, hem adaptat la funció get_config() per a que l'usuari esculli com vol jugar al començament de la partida, és a dir, si vol jugar contra màquina o jugador. Si escull màquina, ha de específicar si vol el nivell bàsic o intel·ligent, que aquest si segueix una estratègia. De la mateixa manera, hem adaptat la funció change_colors() per a que els jugadors puguin personalitzar els color de les seves fitxes.
+Abans de tot, ens agradaria destacar la implementació de funcions reutilitzades del Lab 2. Això ens va estalviar molt temps, ja que la majoria de funcions de configuració no vam haver de tornar a fer-les i simplement vam canviar alguna línia i vam adaptar-les a les variables del connecta 4. Ara explicarem només les funcions que vam adaptar del Lab 2:
 
-Pel que fa la part lògica, hem desenvolupat get_free_row, que recorre una columna des de baix cap amunt i retorna la primera fila disponible. Gràcies a això, podem simular la gravetat del joc, ja que les fitxes sempre cauen a la posició lliure més baixa. Si la columna està plena, retorna -1. Ara bé, per detectar els empats hem creat is_board_full(), que comprova si la fila superior està completament ocupada. En cas que sigui així, significa que ja no es poden introduir més fitxes. Per últim, la funció més important d'aquest apartat és check_winner(), que comprova si un jugador té quatre fitxes consecutives, és a dirl, que ha guanyat. Per fer-ho, recorre el tauler i comprova les quatre direccions possibles: horitzontal, vertical, diagonal ascendent i diagonal descendent. Si troba una combinació de quatre fitxes del mateix jugador, retorna True; en cas contrari, retorna False.
+### Funció get_config (Adaptació)
+Aquesta funció s'executa al principi del programa i, primerament, pregunta si vol jugar contra un altre jugador o la màquina. En cas que el jugador seleccioni la màquina, es pregunta si vol utilitzar la dificultat aleatòria o intel·ligent. Finalment, pregunta si vol canviar els colors de les fitxes. Aquesta funció recull els valors personalitzats per l'usuari a través de la funció `read_int_in_range_w_default` i els assigna pel joc. Els colors els assigna a través de la funció `change_colors`. Retorna tots aquests paràmetres perquè els utilitzi `main()`.
+
+### Funció change_colors (Adaptació)
+Aquesta funció és la segona i última que demana inputs a l'usuari i serveix per escollir el color de les fitxes dels dos jugadors. També s'executa al principi del programa. De nou li dona la opció d'escollir o no canviar els colors.
+Si escull que sí, la funció crida a una altra funció `read_color` per preguntar els colors. Una altra vegada utilitza les funcions `ask_yes_no` i `read_int_in_range_w_default`. Retorna els dos colors de les fitxes
+
+Les dues funcions es basen en preguntar inputs amb les funcions `ask_yes_no` i `read_int_in_range_w_default`, que retornen un booleà i comproven que el valor estigui dins de l'interval permès, respectivament. D'aquesta manera i reutilitzant aquestes funcions, queda un codi net i sense línies de més innecessàries.
+
+### Funció show_message (Adaptació)
+Aquesta funció ha sigut la que més complicacions hem tingut per adaptar al nostre programa (que explicarem a la part de Problemes i solucions). La nova part és que es poden posar salts de líniea en els missatges. Hem utilitzat `show_message` per mostrar un missatge quan s'acaba la partida. Mostra:  
+`Game Over. Guanya el jugador ()` depenent del jugador que guanyi, o:  
+`Game Over. Empat!` si detecta un empat. 
+
+
+
+Pel que fa la part inicial, es crida `get_config()` per a que l'usuari esculli com vol jugar, és a dir, si vol jugar contra màquina o jugador. Si escull màquina, ha de especificar si vol el nivell bàsic o intel·ligent, que aquest si segueix una estratègia. De la mateixa manera amb la funció `change_colors()` per a que els jugadors puguin personalitzar els color de les seves fitxes.
+
+Pel que fa la part lògica, hem desenvolupat `get_free_row()`, que recorre una columna des de baix cap amunt i retorna la primera fila disponible. Gràcies a això, podem simular la gravetat del joc, ja que les fitxes sempre cauen a la posició lliure més baixa. Si la columna està plena, retorna -1.  
+
+Ara bé, per detectar els empats hem creat `is_board_full()`, que comprova si la fila superior està completament ocupada. En cas que sigui així, significa que ja no es poden introduir més fitxes.  
+
+Per últim, la funció més important d'aquest apartat és `check_winner()`, que comprova si un jugador té quatre fitxes consecutives, és a dir, que ha guanyat. Per fer-ho, recorre el tauler i comprova les quatre direccions possibles: horitzontal, vertical, diagonal ascendent i diagonal descendent. Si troba una combinació de quatre fitxes del mateix jugador, retorna True; en cas contrari, retorna False.
 
 Pel que fa la part d'estratègia de la màquina, hem implementat dues estratègies diferents que pugui escollir l'usuari en funció de la dificultat que vulgui. La primera és choose_dumb_move() que selecciona una columa aleatoria d'entre totes les que tenen un espai (a 0), i per arribar a obtenir aquestes columnes hem utilitzat el get_valid_columns() que al recorrer el taulell descarta les que estiguin plenes. La segona estratègia és choode_smart_move() que segueix una estratègia basada en 4 prioritats: guanyar inmediatatament (comprova si hi ha un espai on al intyroduir una fitxe aconseguiria el 4 en ratlla), bloquejar l'oponent (si un humà pot guantyar en el següent moviment, aquesta intenta bloquejar-lo ocupant aquell espai), evitar regalar la victòria (simulka moviments i evita errors que podrien fer guanyar a l'humà), i, finalment, prioritzar el centre (estableix un oredre de prèfència en columnes centrals que en laterals). 
 
-Finalment, pel que fa al bucle main(), aquesta funció s'encarrega de coordinar gaire bé tota la partida. Primer obté la configuració de l'usuari, crea el tauler i decideix aleatòriament quin jugador comença. Després inicialitza Pygame i dibuixa el tauler.
+Finalment, pel que fa al bucle `main()`, aquesta funció s'encarrega de coordinar gaire bé tota la partida. Primer obté la configuració de l'usuari, crea el tauler i decideix aleatòriament quin jugador comença. Després inicialitza Pygame i dibuixa el tauler.
 Durant el bucle principal, el programa espera els esdeveniments de l'usuari. Quan es fa clic amb el ratolí a la franja superior, el programa identifica la columna seleccionada i intenta aplicar-hi una fitxa.
-Per simplificar aquesta part, el programa ha creat la funció apply_move. Aquesta funció veu si la columna té un espai, llavors col·loca la fitxa a la matriu, després actualitza la representació visual del programa i, finalment, comprova si el moviment ha provocat una victòria o un empat. La funció retorna dos valors booleans: un valor que indica si el moviment és vàlid (True) i un segon valor que indica si la partida ha acabat (False).
+Per simplificar aquesta part, el programa ha creat la funció `apply_move`. Aquesta funció veu si la columna té un espai, llavors col·loca la fitxa a la matriu, després actualitza la representació visual del programa i, finalment, comprova si el moviment ha provocat una victòria o un empat. La funció retorna dos valors booleans: un valor que indica si el moviment és vàlid (`True`) i un segon valor que indica si la partida ha acabat (`False`).
 Quan la partida és contra una altra persona, el programa alterna torns entre els dos jugadors. En canvi, quan el programa juga contra la màquina, després de cada moviment vàlid del jugador humà, el programa calcula i executa automàticament la jugada de la màquina segons el nivell de dificultat escollit.
-Per últim, quan el programa detecta si a la partida s'ha guantyyat o empatat, el programa atura la partida i mostra un missatge corresponent missatge corresponent.
+Per últim, quan el programa detecta si a la partida s'ha guanyat o empatat, el programa atura la partida i mostra un missatge corresponent missatge corresponent.
 
 # Problemes i solucions
 
