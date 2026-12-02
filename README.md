@@ -6,36 +6,38 @@
 # Visió general del projecte
 L'objectiu del projecte és col·locar 4 fitxes consecutives del mateix color en una mateixa línia, que pot ser tan horitzontal com vetical com diagonal. El nostre joc presenta dues  modalitats: jugar contra  un altre jugador o contra la màquina (amb diferents dificultats: bàsic i intel·ligent).
 
-La resta de funcions serveixen perquè el joc funcioni, que explicarem a la secció Implementació de decisions importants. Els valors que fan que el joc funcioni s'emmagatzemen en variables dins del bucle main() i es passen com a paràmetres a les funcions que ho requereixen.
+La resta de funcions serveixen perquè el joc funcioni, que explicarem a la secció Implementació de decisions importants. Els valors que fan que el joc funcioni s'emmagatzemen en variables dins del bucle `main()` i es passen com a paràmetres a les funcions que ho requereixen.
 
 # Implementació de decisions importants
-La implementació de decisions importants del nostre treball es podria dividir en 4 seccions: una part inicial d'adaptació, una altre de la lògica del taulell, una altre de l'estratègia de la màquina i, finalment, el bucle main que controla tot el funcionament de tot el joc.
+La implementació de decisions importants del nostre treball es podria dividir en 4 seccions: una part inicial de configuració, una altre de la lògica del taulell, una altra de l'estratègia de la màquina i, finalment, el bucle `main()` que controla tot el funcionament del joc.
 
-Abans de tot, ens agradaria destacar la implementació de funcions reutilitzades del Lab 2. Això ens va estalviar molt temps, ja que la majoria de funcions de configuració no vam haver de tornar a fer-les i simplement vam canviar alguna línia i vam adaptar-les a les variables del connecta 4. Ara explicarem només les funcions que vam adaptar del Lab 2:
+Abans de tot, ens agradaria destacar la implementació de funcions reutilitzades del Lab 2, que van ser:  
+`get_config()`, `ask_yes_no()`, `read_int_in_range_w_default`, `change_colors`, `read_color`, `show_message`.  
+Això ens va estalviar molt temps, ja que la majoria de funcions de configuració no vam haver de tornar a fer-les i simplement vam canviar alguna línia i vam adaptar-les a les variables del connecta 4. Ara explicarem només les funcions que vam modificar del Lab 2:
 
 ### Funció `get_config()` (Adaptació)
 Aquesta funció s'executa al principi del programa i, primerament, pregunta si vol jugar contra un altre jugador o la màquina. En cas que el jugador seleccioni la màquina, es pregunta si vol utilitzar la dificultat aleatòria o intel·ligent. Finalment, pregunta si vol canviar els colors de les fitxes. Aquesta funció recull els valors personalitzats per l'usuari a través de la funció `read_int_in_range_w_default` i els assigna pel joc. Els colors els assigna a través de la funció `change_colors`. Retorna tots aquests paràmetres perquè els utilitzi `main()`.
 
 ### Funció `change_colors()` (Adaptació)
 Aquesta funció és la segona i última que demana inputs a l'usuari i serveix per escollir el color de les fitxes dels dos jugadors. També s'executa al principi del programa. De nou li dona la opció d'escollir o no canviar els colors.
-Si escull que sí, la funció crida a una altra funció `read_color` per preguntar els colors. Una altra vegada utilitza les funcions `ask_yes_no` i `read_int_in_range_w_default`. Retorna els dos colors de les fitxes
+Si escull que sí, la funció crida a una altra funció `read_color` per preguntar els colors. Una altra vegada utilitza les funcions `ask_yes_no` i `read_int_in_range_w_default`. Retorna els dos colors de les fitxes.
 
 Les dues funcions es basen en preguntar inputs amb les funcions `ask_yes_no` i `read_int_in_range_w_default`, que retornen un booleà i comproven que el valor estigui dins de l'interval permès, respectivament. D'aquesta manera i reutilitzant aquestes funcions, queda un codi net i sense línies de més innecessàries.
 
 ### Funció `show_message()` (Adaptació)
-Aquesta funció ha sigut la que més complicacions hem tingut per adaptar al nostre programa (que explicarem a la part de Problemes i solucions). La nova part és que es poden posar salts de líniea en els missatges. Hem utilitzat `show_message` per mostrar un missatge quan s'acaba la partida. Mostra:  
+Aquesta funció ha sigut la que més complicacions hem tingut per adaptar al nostre programa (que explicarem a la part de [Problemes i solucions](https://github.com/marcramon01-cmyk/IntroProg_Lab3_P302_G9_U280995_U281497/tree/main#adaptaci%C3%B3-de-show_message-per-mostrar-salts-de-l%C3%ADnia)). La nova part és que es poden posar salts de línia en els missatges. Hem utilitzat `show_message` per mostrar un missatge quan s'acaba la partida. Mostra:  
 `Game Over. Guanya el jugador ()` depenent del jugador que guanyi, o:  
 `Game Over. Empat!` si detecta un empat. 
 
 
 ## Funcionament principal
-Pel que fa la part inicial, es crida `get_config()` per a que l'usuari esculli com vol jugar, és a dir, si vol jugar contra màquina o jugador. Si escull màquina, ha de especificar si vol el nivell bàsic o intel·ligent, que aquest si segueix una estratègia. De la mateixa manera amb la funció `change_colors()` per a que els jugadors puguin personalitzar els color de les seves fitxes.
+Pel que fa la part inicial, es crida `get_config()` per a que l'usuari esculli com vol jugar, és a dir, si vol jugar contra màquina o jugador. Si escull màquina, ha de especificar si vol el nivell bàsic o intel·ligent, que aquest si segueix una estratègia. De la mateixa manera amb la funció `change_colors()` perquè els jugadors puguin personalitzar els colors de les seves fitxes.
 
-Pel que fa la part lògica, hem desenvolupat `get_free_row()`, que recorre una columna des de baix cap amunt i retorna la primera fila disponible. Gràcies a això, podem simular la gravetat del joc, ja que les fitxes sempre cauen a la posició lliure més baixa. Si la columna està plena, retorna -1.  
+Pel que fa la part lògica, hem desenvolupat `get_free_row()`, que recorre una columna des de baix cap amunt i retorna la primera fila disponible. Gràcies a això, podem simular la gravetat del joc, ja que les fitxes sempre cauen a la posició lliure més baixa. Si la columna està plena, retorna `-1`.  
 
 Ara bé, per detectar els empats hem creat `is_board_full()`, que comprova si la fila superior està completament ocupada. En cas que sigui així, significa que ja no es poden introduir més fitxes.  
 
-Per últim, la funció més important d'aquest apartat és `check_winner()`, que comprova si un jugador té quatre fitxes consecutives, és a dir, que ha guanyat. Per fer-ho, recorre el tauler i comprova les quatre direccions possibles: horitzontal, vertical, diagonal ascendent i diagonal descendent. Si troba una combinació de quatre fitxes del mateix jugador, retorna True; en cas contrari, retorna False.
+Per últim, la funció més important d'aquest apartat és `check_winner()`, que comprova si un jugador té quatre fitxes consecutives, és a dir, que ha guanyat. Per fer-ho, recorre el tauler i comprova les quatre direccions possibles: horitzontal, vertical, diagonal ascendent i diagonal descendent. Si troba una combinació de quatre fitxes del mateix jugador, retorna `True`; en cas contrari, retorna `False`.
 
 Pel que fa la part d'estratègia de la màquina, hem implementat dues estratègies diferents que pugui escollir l'usuari en funció de la dificultat que vulgui. La primera és `choose_dumb_move()` que selecciona una columa aleàtoria d'entre totes les que tenen un espai (a 0), i per arribar a obtenir aquestes columnes hem utilitzat `get_valid_columns()` que al recorrer el taulell descarta les que estiguin plenes. La segona estratègia és `choose_smart_move()` que segueix una estratègia basada en 4 prioritats: guanyar inmediatatament (comprova si hi ha un espai on al introduir una fitxa aconseguiria el 4 en ratlla), bloquejar l'oponent (si un humà pot guanyar en el següent moviment, aquesta intenta bloquejar-lo ocupant aquell espai), evitar regalar la victòria (simula moviments i evita errors que podrien fer guanyar a l'humà), i, finalment, prioritzar el centre (estableix un ordre de preferència en columnes centrals sobre les laterals). 
 
@@ -60,10 +62,12 @@ Per saber si la màquina podia guanyar, bloquejar l'altre jugador o que no fos m
 
 
 # Testing
-A l'hora de fer el "testing" del codi, hem provat les diferents parts de manera separada i també hem realitzat partides completes per després anar modificant codi, molts cops a l'estil de prova i error; les proves principals han estat: `get_config()`, `change_color()`, `create_board()`, `check_winner()`, i, finalment, l'estratègia de la màquina ha sigut la que més hem hagut de probar al Visual Studio Code, ja que costava interpretar com anava cada cosa.
+A l'hora de fer el "testing" del codi, hem provat les diferents parts de manera separada i també hem realitzat partides completes per després anar modificant codi, molts cops a l'estil de prova i error; les proves principals han estat:`create_board()`, `check_winner()`,`apply_move()` L'estratègia de la màquina ha sigut la que més hem hagut de probar al Visual Studio Code, ja que costava interpretar com anava cada cosa.
+
+També, per si de cas, hem tornat a fer proves amb les funcions de configuració reutilitzades com `get_config`, `read_int_in_range_w_default`, `read_color` introduïnt valors fora de l'interval, negatius o caràcters diferents. Així hem pogut comprovar que funciona correctament, sense errors.
 
 # Funcions opcionals
-Hem implementat algunes millores opcionals tant en la lògica del joc com en el bucle principal:
+Hem implementat algunes millores opcionals tant dins del joc en si, (lògica i bucle principal) i alguns canvis de format en aquest informe `readme`:
 
 ### IA avançada (Funció `choose_smart_move`)
 Més enllà de guanyar quan té l'oportunitat o bloquejar l'humà, hem afegit dues característiques més:
@@ -71,7 +75,7 @@ Més enllà de guanyar quan té l'oportunitat o bloquejar l'humà, hem afegit du
 - Prioritat al centre: Entre les columnes segures, calcula la distància respecte a la columna central (aquesta distància és `len(board[0]) // 2`) i tria la més propera al centre per poder connectar 4 més fàcilment.
 
 ### Missatge al final de la partida amb `show_message()` i temps d'espera
-Al bucle `main` hem afegit algunes pauses controlades amb `pygame.time.wait()`:
+Al bucle `main()` hem afegit algunes pauses controlades amb `pygame.time.wait()`:
 - Pausa de 500 ms (0,5 segons) abans de la jugada de la màquina, perquè es la seva jugada es noti natural i no d'un robot instantani.
 - Pausa de 2,5 segons quan s'acaba la partida per veure la jugada guanyadora.  
 Com hem mencionat anteriorment a [Implementació de decisions importants](https://github.com/marcramon01-cmyk/IntroProg_Lab3_P302_G9_U280995_U281497/tree/main#funci%C3%B3-show_message-adaptaci%C3%B3), després d'aquesta última pausa, amb la funció `show_message()` es mostra un missatge centrat a la pantalla anunciant qui ha guanyat o si hi ha hagut un empat.
@@ -80,7 +84,15 @@ Com hem mencionat anteriorment a [Implementació de decisions importants](https:
 Al començament de `main()`, el programa utilitza `randint(1,2)` per decidir quin jugador (o màquina) comença la partida.
 
 ### Configurar ràpidament amb els valors per defecte
-Reutilitzant `read_int_in_range_w_default` del Lab 2, l'usuari pot prèmer `ENTER` a qualsevol pregunta del menú inicial per acceptar les opcions predeterminades sense haver d'introduïr números manualment.
+Reutilitzant `read_int_in_range_w_default()` del Lab 2, l'usuari pot prèmer `ENTER` a qualsevol pregunta del menú inicial per acceptar les opcions predeterminades sense haver d'introduïr números manualment.
+
+### Elegància de l'informe `README`
+Per entregar un informe del lab més ordenat i bonic visualment hem decidit implementar diversos formats amb `Markdown` de GitHub:
+- En noms de funcions, tecles i outputs de codi hem decidit utilitzar el format de codi en línia, posant el text que volíem en cometes invertides (``)  
+Exemple: read_int_in_range_w_default --> `read_int_in_range_w_default`  
+Així queda un informe on es distingeix més fàcilment els noms de funcions i el text redactat en si.
+- Índexs, subindexs (...)
+- Hiperlinks (...)
 
 # Utilització d'eines d'IA
 L'únic ús que la IA que hem fet en aquest treball ha sigut al final, ja que acostumem a treballar sense posar comentaris al costat, com vam fer en l'anterior lab. Li hem passat el codi a la eina ChatGPT i, després de revisar nosaltres el codi i afegir la majoria de comentaris, vam preguntar-li si ens suggeria posar algun comentari més.

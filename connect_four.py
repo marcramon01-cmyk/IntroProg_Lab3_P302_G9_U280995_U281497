@@ -178,9 +178,10 @@ def read_color(prompt: str) -> tuple[int, int, int]:
     amb un valor enter entre 0 i 255 mitjançant read_int_in_range_w_default(). Retorna una tupla amb
     els tres valors (red, green, blue) perquè pygame pugui pintar la fitxa.
     """
-    red = read_int_in_range_w_default(f"Introdueix el primer component de color de {prompt}",0,255,0)
-    green = read_int_in_range_w_default(f"Introdueix el segon component de color {prompt}",0,255,0)
-    blue = read_int_in_range_w_default(f"Introdueix el tercer component de color de {prompt}",0,255,0)
+    # El color predeterminat de les fitxes seran els de WHITE: [240,240,240]
+    red = read_int_in_range_w_default(f"Introdueix el primer component de color de {prompt}",0,255,240)
+    green = read_int_in_range_w_default(f"Introdueix el segon component de color {prompt}",0,255,240)
+    blue = read_int_in_range_w_default(f"Introdueix el tercer component de color de {prompt}",0,255,240)
     return red,green,blue
 
 def show_message(screen: pygame.Surface,message: str,backg_col, foreg_col, show_time_ms) -> None:
