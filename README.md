@@ -37,7 +37,7 @@ Per últim, quan el programa detecta si a la partida s'ha guantyyat o empatat, e
 
 
 # Testing
-
+Alhora de fer el "testing" del codi, hem provat les diferents parts de manera separada i també hem realitzat partides completesper després anar modificant codi, molts cops a l'estil de proba i error; les proves prinbcipals han estat: get_config(), change_color(), crete_board(), chek_winner(), i, finalment,m l'estratègia de la màquina ha sigut la que més hem hagut de probar al Visula Studio Code, ja que costaba interpretar onm anava cada cosa.
 
 # Funcions opcionals
 
