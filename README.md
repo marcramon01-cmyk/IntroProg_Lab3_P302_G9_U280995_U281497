@@ -13,16 +13,16 @@ La implementació de decisions importants del nostre treball es podria dividir e
 
 Abans de tot, ens agradaria destacar la implementació de funcions reutilitzades del Lab 2. Això ens va estalviar molt temps, ja que la majoria de funcions de configuració no vam haver de tornar a fer-les i simplement vam canviar alguna línia i vam adaptar-les a les variables del connecta 4. Ara explicarem només les funcions que vam adaptar del Lab 2:
 
-### Funció get_config (Adaptació)
+### Funció `get_config()` (Adaptació)
 Aquesta funció s'executa al principi del programa i, primerament, pregunta si vol jugar contra un altre jugador o la màquina. En cas que el jugador seleccioni la màquina, es pregunta si vol utilitzar la dificultat aleatòria o intel·ligent. Finalment, pregunta si vol canviar els colors de les fitxes. Aquesta funció recull els valors personalitzats per l'usuari a través de la funció `read_int_in_range_w_default` i els assigna pel joc. Els colors els assigna a través de la funció `change_colors`. Retorna tots aquests paràmetres perquè els utilitzi `main()`.
 
-### Funció change_colors (Adaptació)
+### Funció `change_colors()` (Adaptació)
 Aquesta funció és la segona i última que demana inputs a l'usuari i serveix per escollir el color de les fitxes dels dos jugadors. També s'executa al principi del programa. De nou li dona la opció d'escollir o no canviar els colors.
 Si escull que sí, la funció crida a una altra funció `read_color` per preguntar els colors. Una altra vegada utilitza les funcions `ask_yes_no` i `read_int_in_range_w_default`. Retorna els dos colors de les fitxes
 
 Les dues funcions es basen en preguntar inputs amb les funcions `ask_yes_no` i `read_int_in_range_w_default`, que retornen un booleà i comproven que el valor estigui dins de l'interval permès, respectivament. D'aquesta manera i reutilitzant aquestes funcions, queda un codi net i sense línies de més innecessàries.
 
-### Funció show_message (Adaptació)
+### Funció `show_message()` (Adaptació)
 Aquesta funció ha sigut la que més complicacions hem tingut per adaptar al nostre programa (que explicarem a la part de Problemes i solucions). La nova part és que es poden posar salts de líniea en els missatges. Hem utilitzat `show_message` per mostrar un missatge quan s'acaba la partida. Mostra:  
 `Game Over. Guanya el jugador ()` depenent del jugador que guanyi, o:  
 `Game Over. Empat!` si detecta un empat. 
@@ -41,20 +41,46 @@ Pel que fa la part d'estratègia de la màquina, hem implementat dues estratègi
 
 Finalment, pel que fa al bucle `main()`, s'encarrega de coordinar gairebé tota la partida. Primer obté la configuració de l'usuari, crea el tauler i decideix aleatòriament quin jugador comença. Després inicialitza Pygame i dibuixa el tauler.
 Durant el bucle principal, el programa espera els esdeveniments de l'usuari. Quan es fa clic amb el ratolí a la franja superior, el programa identifica la columna seleccionada i intenta aplicar-hi una fitxa.
-Per simplificar aquesta part, hem creat la funció `apply_move`. Aquesta funció veu si la columna té un espai, llavors col·loca la fitxa a la matriu, després actualitza la representació visual del programa i, finalment, comprova si el moviment ha provocat una victòria o un empat. La funció retorna dos valors booleans: un valor que indica si el moviment és vàlid (`True`) i un segon valor que indica si la partida ha acabat (`False`).
+Per simplificar aquesta part, hem creat la funció `apply_move()`. Aquesta funció veu si la columna té un espai, llavors col·loca la fitxa a la matriu, després actualitza la representació visual del programa i, finalment, comprova si el moviment ha provocat una victòria o un empat. La funció retorna dos valors booleans: un valor que indica si el moviment és vàlid (`True`) i un segon valor que indica si la partida ha acabat (`False`).
 Quan la partida és contra una altra persona, el programa alterna torns entre els dos jugadors. En canvi, quan el programa juga contra la màquina, després de cada moviment vàlid del jugador humà, el programa calcula i executa automàticament la jugada de la màquina segons el nivell de dificultat escollit.
-Per últim, quan el programa detecta si a la partida s'ha guanyat o empatat, el programa atura la partida i mostra un missatge corresponent missatge corresponent.
+Per últim, quan el programa detecta si a la partida s'ha guanyat o empatat, el programa atura la partida i mostra un missatge corresponent.
 
 # Problemes i solucions
 Durant el desenvolupament del joc ens hem trobat amb diversos problemes concrets, tant en la part gràfica com en la lògica del joc i la màquina:
+
+### Adaptació de `show_message()` per mostrar salts de línia
+Com hem comentat anteriorment, aquesta ha sigut una de les funcions que més ens ha costat implementar. Quan volíem mostrar missatges llargs com `Game Over! Ha guanyat el jugador 1`, el text no cabia bé en una sola línia. Per posar-lo en línies separades vam provar a posar el text amb el caràcter `\n`, però pygame no l'interpreta automàticament. Vam fer una recerca per trobar una solució. Per solucinar-ho, vam dividir el missatge en una llista de línies amb `message.split("\n")`, vam calcular l'alçada total del bloc i vam centrar cada línia individualment.
+
+### Bloqueig inicial quan comença la màquina
+Com el bucle principal `main()` utilitza `pygame.event.wait()`, el programa queda aturat fins que arribi un clic del ratolí. Si l'atzar decidia que començava la màquina, aquesta no tirava fins que l'usuari feia clic. Ho vam solucionar utilitzant la comprovació `if vs_machine and current_player == 2:` just abans d'entrar al bucle principal. Això fa que la màquina executi el seu primer moviment i passi el torn al jugador 1, aleshores entra en el bucle `while running`.
+
+### Alteració del tauler real durant les simulacions de `choose_smart_move()`
+Per saber si la màquina podia guanyar, bloquejar l'altre jugador o que no fos molt fàcil guanyar-la, provàvem de col·locar fitxes temporalment dins de la matriu `board`. Si ens oblidàvem de netejar la posició provada, el tauler real quedava modificat amb fitxes que no s'havien tirat. La solució va ser assegurar-nos de restaurar sempre la casella a `0` inmediatament després de cridar `check_winner()`
+
+
 
 # Testing
 A l'hora de fer el "testing" del codi, hem provat les diferents parts de manera separada i també hem realitzat partides completes per després anar modificant codi, molts cops a l'estil de prova i error; les proves principals han estat: `get_config()`, `change_color()`, `create_board()`, `check_winner()`, i, finalment, l'estratègia de la màquina ha sigut la que més hem hagut de probar al Visual Studio Code, ja que costava interpretar com anava cada cosa.
 
 # Funcions opcionals
+Hem implementat algunes millores opcionals tant en la lògica del joc com en el bucle principal:
 
+### IA avançada (Funció `choose_smart_move`)
+Més enllà de guanyar quan té l'oportunitat o bloquejar l'humà, hem afegit dues característiques més:
+- Filtre de columnes segures (`safe_cols`): Abans de tirar, la màquina simula la seva jugada i comprova si la casella superior on fa la jugada (`row - 1`) permetria a l'humà fer un 4 en ratlla inmediatament després de la seva jugada. Si es així, descarta aquella columna. (sempre que hi hagi altres opcions disponibles)  
+- Prioritat al centre: Entre les columnes segures, calcula la distància respecte a la columna central (aquesta distància és `len(board[0]) // 2`) i tria la més propera al centre per poder connectar 4 més fàcilment.
 
+### Missatge al final de la partida amb `show_message()` i temps d'espera
+Al bucle `main` hem afegit algunes pauses controlades amb `pygame.time.wait()`:
+- Pausa de 500 ms (0,5 segons) abans de la jugada de la màquina, perquè es la seva jugada es noti natural i no d'un robot instantani.
+- Pausa de 2,5 segons quan s'acaba la partida per veure la jugada guanyadora.  
+Com hem mencionat anteriorment a [Implementació de decisions importants](https://github.com/marcramon01-cmyk/IntroProg_Lab3_P302_G9_U280995_U281497/tree/main#funci%C3%B3-show_message-adaptaci%C3%B3), després d'aquesta última pausa, amb la funció `show_message()` es mostra un missatge centrat a la pantalla anunciant qui ha guanyat o si hi ha hagut un empat.
 
+### Selecció aleatòria del torn inicial
+Al començament de `main()`, el programa utilitza `randint(1,2)` per decidir quin jugador (o màquina) comença la partida.
+
+### Configurar ràpidament amb els valors per defecte
+Reutilitzant `read_int_in_range_w_default` del Lab 2, l'usuari pot prèmer `ENTER` a qualsevol pregunta del menú inicial per acceptar les opcions predeterminades sense haver d'introduïr números manualment.
 
 # Utilització d'eines d'IA
 L'únic ús que la IA que hem fet en aquest treball ha sigut al final, ja que acostumem a treballar sense posar comentaris al costat, com vam fer en l'anterior lab. Li hem passat el codi a la eina ChatGPT i, després de revisar nosaltres el codi i afegir la majoria de comentaris, vam preguntar-li si ens suggeria posar algun comentari més.
