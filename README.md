@@ -1,16 +1,16 @@
-##Equip i contribucions
-#Integrant 1: Marc Ramon Diaz (u280995): 
-#Integrant 2: Iker Vidal Miró (u281497): 
+#Equip i contribucions
+###Integrant 1: Marc Ramon Diaz (u280995): 
+###Integrant 2: Iker Vidal Miró (u281497): 
 
 
-##Visió general del projecte
+#Visió general del projecte
 L'objectiu del projecte éscol·locar 4 fitxes consecutives del mateix color en una mateixa línia, que pot ser tan horitzontal com vetical com diagonal. el nostre joc presenta dues  modalitats: jugar contra  un altre jugador o contra la màquina (amb diferents dificultats: bàsic i intel·ligent).
 
-Funció get_config
+##Funció get_config
 Aquesta funció s'executa al principi del programa i pregunta amb la funció ask_yes_no si es vol obrir el menú. Si no vol, s'assignen els valors per defecte. Si l'usuari respon que si, recull els valors personalitzats per l'usuari a través de la funció read_int_in_range_w_default i els assigna pel joc. Per exemple, si vol personalitzar un valor rebrà això a la consola:
 Introdueix l'altura de les pales (60-160) (ENTER per assignar el predeterminat 110):
 
-Funció change_colors
+##Funció change_colors
 Aquesta funció és la segona i última que demana inputs a l'usuari i serveix per escollir el color del fons del joc i dels objectes. També s'executa al principi del programa. De nou li dona la opció d'escollir o no.
 Si escull que sí, la funció crida a una altra funció read_color per preguntar els colors. Una altra vegada utilitza les funcions ask_yes_no i read_int_in_range_w_default.
 
@@ -18,7 +18,7 @@ Les dues funcions es basen en preguntar inputs amb les funcions ask_yes_no i rea
 
 La resta de funcions serveixen perquè funcioni el joc funcioni, que explicarem a la secció Implementació de decisions importants. Els valors que fan que el joc funcioni s'emmagatzemen en variables dins del bucle main() i es passen com a paràmetres a les funcions que ho requereixen.
 
-##Implementació de decisions importants
+#Implementació de decisions importants
 La implementació de desicions importantds del nostre treball es podria dividir en 4 seccions: una part inicial, una altre de la lògica del taulell, una altre de l'estratègia de la màquina i, finalment, el bucle main que controla tot el funcionament de tot el joc:
 
 Pel que fa la part inicial, hem adaptat la funció get_config() per a que l'usuari esculli com vol jugar al començament de la partida, és a dir, si vol jugar contra màquina o jugador. Si escull màquina, ha de específicar si vol el nivell bàsic o intel·ligent, que aquest si segueix una estratègia. De la mateixa manera, hem adaptat la funció change_colors() per a que els jugadors puguin personalitzar els color de les seves fitxes.
@@ -33,16 +33,16 @@ Per simplificar aquesta part, el programa ha creat la funció apply_move. Aquest
 Quan la partida és contra una altra persona, el programa alterna torns entre els dos jugadors. En canvi, quan el programa juga contra la màquina, després de cada moviment vàlid del jugador humà, el programa calcula i executa automàticament la jugada de la màquina segons el nivell de dificultat escollit.
 Per últim, quan el programa detecta si a la partida s'ha guantyyat o empatat, el programa atura la partida i mostra un missatge corresponent missatge corresponent.
 
-##Problemes i solucions
+#Problemes i solucions
 
 
-##Testing
+#Testing
 
 
-##Funcions opcionals
+#Funcions opcionals
 
 
 
 
-Utilització d'eines d'IA
+#Utilització d'eines d'IA
 L'únic ús que la IA que hem fet en aquest treball ha sigut al final, ja que acostumem a treballar sense posar comentaris al costat, com vam fer en l'anterior lab. Li hem passat el codi a la eina ChatGPT i, després de revisar nosaltres el codi i afegir la majoria de comentaris, vam preguntar-li si ens suggeria posar algun comentari més.
