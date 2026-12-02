@@ -4,9 +4,13 @@
 
 
 # Visió general del projecte
-L'objectiu del projecte és col·locar 4 fitxes consecutives del mateix color en una mateixa línia, que pot ser tan horitzontal com vetical com diagonal. El nostre joc presenta dues  modalitats: jugar contra  un altre jugador o contra la màquina (amb diferents dificultats: bàsic i intel·ligent).
+- L'objectiu del projecte és col·locar 4 fitxes consecutives del mateix color en una mateixa línia, que pot ser tan horitzontal com vertical com diagonal. El nostre joc presenta dues  modalitats: jugar contra  un altre jugador o contra la màquina (amb diferents dificultats: bàsic i intel·ligent).
 
-La resta de funcions serveixen perquè el joc funcioni, que explicarem a la secció Implementació de decisions importants. Els valors que fan que el joc funcioni s'emmagatzemen en variables dins del bucle `main()` i es passen com a paràmetres a les funcions que ho requereixen.
+- El codi s’organitza separant la lògica del joc de la representació gràfica. La lògica es representa en una matriu 6x7 (a la variable `board`) i la vista funciona amb la llibreria `pygame`. 
+
+El joc comença a `main()` cridant `get_config()` per demanar a l’usuari la configuració desitjada. A continuació, es crea el tauler buit amb la funció `create_board()`, es decideix a l’atzar qui comença (`randint(1,2)`) i s’inicialitza la finestra del joc. Dins del bucle principal `while running`, `main()` gestiona els clics del ratolí i comprova cada jugada amb `apply_move()`, alternant torns, i mostra el resultat amb `show_message()`
+
+Les dades principals com `board`, `current_player`, `vs_machine`, `smart_ai` i `colors` es defineixen dins de `main()` i es transmeten entre funcions mitjançant paràmetres i variables de retorn, sense dependre de variables globals.
 
 # Implementació de decisions importants
 La implementació de decisions importants del nostre treball es podria dividir en 4 seccions: una part inicial de configuració, una altre de la lògica del taulell, una altra de l'estratègia de la màquina i, finalment, el bucle `main()` que controla tot el funcionament del joc.
@@ -91,8 +95,10 @@ Per entregar un informe del lab més ordenat i bonic visualment hem decidit impl
 - En noms de funcions, tecles i outputs de codi hem decidit utilitzar el format de codi en línia, posant el text que volíem en cometes invertides (``)  
 Exemple: read_int_in_range_w_default --> `read_int_in_range_w_default`  
 Així queda un informe on es distingeix més fàcilment els noms de funcions i el text redactat en si.
-- Índexs, subindexs (...)
-- Hiperlinks (...)
+
+- Hem organitzat l’informe posant títols i subtítols amb índexs i subíndexs. D’aquesta manera, queda ben dividit.
+  
+- També hem decidit posar hiperlinks com [aquest](https://github.com/marcramon01-cmyk/IntroProg_Lab3_P302_G9_U280995_U281497#visi%C3%B3-general-del-projecte), per redirigir a altres parts de l’informe fent clic a sobre.
 
 # Utilització d'eines d'IA
 L'únic ús que la IA que hem fet en aquest treball ha sigut al final, ja que acostumem a treballar sense posar comentaris al costat, com vam fer en l'anterior lab. Li hem passat el codi a la eina ChatGPT i, després de revisar nosaltres el codi i afegir la majoria de comentaris, vam preguntar-li si ens suggeria posar algun comentari més.
