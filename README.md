@@ -28,7 +28,7 @@ Aquesta funció ha sigut la que més complicacions hem tingut per adaptar al nos
 `Game Over. Empat!` si detecta un empat. 
 
 
-
+## Funcionament principal
 Pel que fa la part inicial, es crida `get_config()` per a que l'usuari esculli com vol jugar, és a dir, si vol jugar contra màquina o jugador. Si escull màquina, ha de especificar si vol el nivell bàsic o intel·ligent, que aquest si segueix una estratègia. De la mateixa manera amb la funció `change_colors()` per a que els jugadors puguin personalitzar els color de les seves fitxes.
 
 Pel que fa la part lògica, hem desenvolupat `get_free_row()`, que recorre una columna des de baix cap amunt i retorna la primera fila disponible. Gràcies a això, podem simular la gravetat del joc, ja que les fitxes sempre cauen a la posició lliure més baixa. Si la columna està plena, retorna -1.  
@@ -37,19 +37,19 @@ Ara bé, per detectar els empats hem creat `is_board_full()`, que comprova si la
 
 Per últim, la funció més important d'aquest apartat és `check_winner()`, que comprova si un jugador té quatre fitxes consecutives, és a dir, que ha guanyat. Per fer-ho, recorre el tauler i comprova les quatre direccions possibles: horitzontal, vertical, diagonal ascendent i diagonal descendent. Si troba una combinació de quatre fitxes del mateix jugador, retorna True; en cas contrari, retorna False.
 
-Pel que fa la part d'estratègia de la màquina, hem implementat dues estratègies diferents que pugui escollir l'usuari en funció de la dificultat que vulgui. La primera és choose_dumb_move() que selecciona una columa aleatoria d'entre totes les que tenen un espai (a 0), i per arribar a obtenir aquestes columnes hem utilitzat el get_valid_columns() que al recorrer el taulell descarta les que estiguin plenes. La segona estratègia és choode_smart_move() que segueix una estratègia basada en 4 prioritats: guanyar inmediatatament (comprova si hi ha un espai on al intyroduir una fitxe aconseguiria el 4 en ratlla), bloquejar l'oponent (si un humà pot guantyar en el següent moviment, aquesta intenta bloquejar-lo ocupant aquell espai), evitar regalar la victòria (simulka moviments i evita errors que podrien fer guanyar a l'humà), i, finalment, prioritzar el centre (estableix un oredre de prèfència en columnes centrals que en laterals). 
+Pel que fa la part d'estratègia de la màquina, hem implementat dues estratègies diferents que pugui escollir l'usuari en funció de la dificultat que vulgui. La primera és `choose_dumb_move()` que selecciona una columa aleàtoria d'entre totes les que tenen un espai (a 0), i per arribar a obtenir aquestes columnes hem utilitzat `get_valid_columns()` que al recorrer el taulell descarta les que estiguin plenes. La segona estratègia és `choose_smart_move()` que segueix una estratègia basada en 4 prioritats: guanyar inmediatatament (comprova si hi ha un espai on al introduir una fitxa aconseguiria el 4 en ratlla), bloquejar l'oponent (si un humà pot guanyar en el següent moviment, aquesta intenta bloquejar-lo ocupant aquell espai), evitar regalar la victòria (simula moviments i evita errors que podrien fer guanyar a l'humà), i, finalment, prioritzar el centre (estableix un ordre de preferència en columnes centrals sobre les laterals). 
 
-Finalment, pel que fa al bucle `main()`, aquesta funció s'encarrega de coordinar gaire bé tota la partida. Primer obté la configuració de l'usuari, crea el tauler i decideix aleatòriament quin jugador comença. Després inicialitza Pygame i dibuixa el tauler.
+Finalment, pel que fa al bucle `main()`, s'encarrega de coordinar gairebé tota la partida. Primer obté la configuració de l'usuari, crea el tauler i decideix aleatòriament quin jugador comença. Després inicialitza Pygame i dibuixa el tauler.
 Durant el bucle principal, el programa espera els esdeveniments de l'usuari. Quan es fa clic amb el ratolí a la franja superior, el programa identifica la columna seleccionada i intenta aplicar-hi una fitxa.
-Per simplificar aquesta part, el programa ha creat la funció `apply_move`. Aquesta funció veu si la columna té un espai, llavors col·loca la fitxa a la matriu, després actualitza la representació visual del programa i, finalment, comprova si el moviment ha provocat una victòria o un empat. La funció retorna dos valors booleans: un valor que indica si el moviment és vàlid (`True`) i un segon valor que indica si la partida ha acabat (`False`).
+Per simplificar aquesta part, hem creat la funció `apply_move`. Aquesta funció veu si la columna té un espai, llavors col·loca la fitxa a la matriu, després actualitza la representació visual del programa i, finalment, comprova si el moviment ha provocat una victòria o un empat. La funció retorna dos valors booleans: un valor que indica si el moviment és vàlid (`True`) i un segon valor que indica si la partida ha acabat (`False`).
 Quan la partida és contra una altra persona, el programa alterna torns entre els dos jugadors. En canvi, quan el programa juga contra la màquina, després de cada moviment vàlid del jugador humà, el programa calcula i executa automàticament la jugada de la màquina segons el nivell de dificultat escollit.
 Per últim, quan el programa detecta si a la partida s'ha guanyat o empatat, el programa atura la partida i mostra un missatge corresponent missatge corresponent.
 
 # Problemes i solucions
-
+Durant el desenvolupament del joc ens hem trobat amb diversos problemes concrets, tant en la part gràfica com en la lògica del joc i la màquina:
 
 # Testing
-Alhora de fer el "testing" del codi, hem provat les diferents parts de manera separada i també hem realitzat partides completesper després anar modificant codi, molts cops a l'estil de proba i error; les proves prinbcipals han estat: get_config(), change_color(), crete_board(), chek_winner(), i, finalment,m l'estratègia de la màquina ha sigut la que més hem hagut de probar al Visula Studio Code, ja que costaba interpretar onm anava cada cosa.
+A l'hora de fer el "testing" del codi, hem provat les diferents parts de manera separada i també hem realitzat partides completes per després anar modificant codi, molts cops a l'estil de prova i error; les proves principals han estat: `get_config()`, `change_color()`, `create_board()`, `check_winner()`, i, finalment, l'estratègia de la màquina ha sigut la que més hem hagut de probar al Visual Studio Code, ja que costava interpretar com anava cada cosa.
 
 # Funcions opcionals
 
