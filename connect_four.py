@@ -527,7 +527,6 @@ def main():
                         else:
                             ai_col = choose_dumb_move(board)
                         _, game_over = apply_move(board, ai_col, 2, colors[1]) # aplica el moviment
-                        print(f"Fitxa colocada de la màquina a la columna {ai_col+1}.")
                         # Detecta si s'ha acabat el joc perquè ha guanyat la màquina o és un empat. En funció d'això mostra un missatge o un altre
                         if game_over == True:
                             pygame.time.wait(2500) 
