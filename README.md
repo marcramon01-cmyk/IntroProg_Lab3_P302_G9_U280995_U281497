@@ -69,6 +69,10 @@ Com el bucle principal `main()` utilitza `pygame.event.wait()`, el programa qued
 ### Alteració del tauler real durant les simulacions de `choose_smart_move()`
 Per saber si la màquina podia guanyar, bloquejar l'altre jugador o que no fos molt fàcil guanyar-la, provàvem de col·locar fitxes temporalment dins de la matriu `board`. Si ens oblidàvem de netejar la posició provada, el tauler real quedava modificat amb fitxes que no s'havien tirat. La solució va ser assegurar-nos de restaurar sempre la casella a `0` immediatament després de cridar `check_winner()`
 
+### Control dels límits de la matriu a `check_winner()`
+A l'hora de comprovar les quatre direccions possibles, era molt fàcil sortir dels límits de la matriu i això provocava un `IndexError` en restar posicions a la fila. Ho vam resoldre ajustant estrictament els rangs dels bucles `for`:  
+`cols - 3` per a les columnes, `rows-3` per a la vertical i diagonal descendent i `range(3,rows)` per a la diagonal ascendent.
+
 
 
 # Testing
