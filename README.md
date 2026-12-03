@@ -1,4 +1,4 @@
-# Introducció a la Programació Lab 2  
+# Introducció a la Programació Lab 3  
 
 # Equip i contribucions
 Encara que la majoria de coses les hem fet consultant-nos l'un al altre constantment, aqui desglossarem més concretament el que hem fet cadascun. No apuntem les funcions reutilitzades del Lab 2, només les que hem creat / adaptat en aquest lab.
