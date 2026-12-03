@@ -491,7 +491,6 @@ def main():
             col = choose_dumb_move(board)
 
         _, game_over = apply_move(board,col,2,colors[1]) # Ignorem el primer valor retornat de apply_move ja que sabem que el moviment segur que és vàlid i coloca la fitxa
-        print(f"Fitxa colocada de la màquina a la columna {col+1}.")
         if game_over:
             running = False
         else:
@@ -510,7 +509,6 @@ def main():
             if col is not None: # el/la jugador/a ha clicat triant una columna
                 valid, game_over = apply_move(board,col,current_player, colors[current_player - 1]) # Coloca la fitxa del jugador actual (si el moviment es vàlid) El jugador 1 té l'index 0, i el 2 té l'index 1 a les llistes.
                 if valid:
-                    print(f"Fitxa colocada del jugador {current_player} a la columna {col+1}.") # Imprimeix un missatge conforme s'ha completat el moviment
                     if game_over == True:
                         pygame.time.wait(2500) # Deixa dos segons i mig per veure el moviment
                         # Detecta si ha s'ha acabat el joc perquè ha guanyat un jugador o un altre o és un empat, en funció d'això mostra un missatge o un altre
