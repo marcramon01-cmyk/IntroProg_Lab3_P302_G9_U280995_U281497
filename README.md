@@ -82,7 +82,7 @@ Hem implementat algunes millores opcionals tant dins del joc en si, (lògica i b
 ### IA avançada (Funció `choose_smart_move`)
 Més enllà de guanyar quan té l'oportunitat o bloquejar l'humà, hem afegit dues característiques més:
 - Filtre de columnes segures (`safe_cols`): Abans de tirar, la màquina simula la seva jugada i comprova si la casella superior on fa la jugada (`row - 1`) permetria a l'humà fer un 4 en ratlla inmediatament després de la seva jugada. Si es així, descarta aquella columna. (sempre que hi hagi altres opcions disponibles)  
-- Prioritat al centre: Entre les columnes segures, calcula la distància respecte a la columna central (aquesta distància és `len(board[0]) // 2`) i tria la més propera al centre per poder connectar 4 més fàcilment.
+- Prioritat al centre: Entre les columnes segures, calcula la distància respecte a la columna central (l'índex de la columna central és `len(board[0]) // 2` i la distància és `abs(col - center)`) i tria la més propera al centre per poder connectar 4 més fàcilment.
 
 ### Missatge al final de la partida amb `show_message()` i temps d'espera
 Al bucle `main()` hem afegit algunes pauses controlades amb `pygame.time.wait()`:
