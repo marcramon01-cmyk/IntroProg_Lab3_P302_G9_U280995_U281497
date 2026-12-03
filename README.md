@@ -49,7 +49,7 @@ Ara bé, per detectar els empats hem creat `is_board_full()`, que comprova si la
 
 Per últim, la funció més important d'aquest apartat és `check_winner()`, que comprova si un jugador té quatre fitxes consecutives, és a dir, que ha guanyat. Per fer-ho, recorre el tauler i comprova les quatre direccions possibles: horitzontal, vertical, diagonal ascendent i diagonal descendent. Si troba una combinació de quatre fitxes del mateix jugador, retorna `True`; en cas contrari, retorna `False`.
 
-Pel que fa la part d'estratègia de la màquina, hem implementat dues estratègies diferents que pugui escollir l'usuari en funció de la dificultat que vulgui. La primera és `choose_dumb_move()` que selecciona una columna aleàtoria d'entre totes les que tenen un espai (a 0), i per arribar a obtenir aquestes columnes hem utilitzat `get_valid_columns()` que al recorrer el taulell descarta les que estiguin plenes. La segona estratègia és `choose_smart_move()` que segueix una estratègia basada en 4 prioritats: guanyar inmediatament (comprova si hi ha un espai on al introduir una fitxa aconseguiria el 4 en ratlla), bloquejar l'oponent (si un humà pot guanyar en el següent moviment, aquesta intenta bloquejar-lo ocupant aquell espai), evitar regalar la victòria (simula moviments i evita errors que podrien fer guanyar a l'humà), i, finalment, prioritzar el centre (estableix un ordre de preferència en columnes centrals sobre les laterals). 
+Pel que fa la part d'estratègia de la màquina, hem implementat dues estratègies diferents que pugui escollir l'usuari en funció de la dificultat que vulgui. La primera és `choose_dumb_move()` que selecciona una columna aleatòria d'entre totes les que tenen un espai (a 0), i per arribar a obtenir aquestes columnes hem utilitzat `get_valid_columns()` que al recorrer el taulell descarta les que estiguin plenes. La segona estratègia és `choose_smart_move()` que segueix una estratègia basada en 4 prioritats: guanyar immediatament (comprova si hi ha un espai on al introduir una fitxa aconseguiria el 4 en ratlla), bloquejar l'oponent (si un humà pot guanyar en el següent moviment, aquesta intenta bloquejar-lo ocupant aquell espai), evitar regalar la victòria (simula moviments i evita errors que podrien fer guanyar a l'humà), i, finalment, prioritzar el centre (estableix un ordre de preferència en columnes centrals sobre les laterals). 
 
 Finalment, pel que fa al bucle `main()`, s'encarrega de coordinar gairebé tota la partida. Primer obté la configuració de l'usuari, crea el tauler i decideix aleatòriament quin jugador comença. Després inicialitza Pygame i dibuixa el tauler.
 Durant el bucle principal, el programa espera els esdeveniments de l'usuari. Quan es fa clic amb el ratolí a la franja superior, el programa identifica la columna seleccionada i intenta aplicar-hi una fitxa.
@@ -61,13 +61,13 @@ Per últim, quan el programa detecta si a la partida s'ha guanyat o empatat, el 
 Durant el desenvolupament del joc ens hem trobat amb diversos problemes concrets, tant en la part gràfica com en la lògica del joc i la màquina:
 
 ### Adaptació de `show_message()` per mostrar salts de línia
-Com hem comentat anteriorment, aquesta ha sigut una de les funcions que més ens ha costat implementar. Quan volíem mostrar missatges llargs com `Game Over! Ha guanyat el jugador 1`, el text no cabia bé en una sola línia. Per posar-lo en línies separades vam provar a posar el text amb el caràcter `\n`, però pygame no l'interpreta automàticament. Vam fer una recerca per trobar una solució. Per solucinar-ho, vam dividir el missatge en una llista de línies amb `message.split("\n")`, vam calcular l'alçada total del bloc i vam centrar cada línia individualment.
+Com hem comentat anteriorment, aquesta ha sigut una de les funcions que més ens ha costat implementar. Quan volíem mostrar missatges llargs com `Game Over! Ha guanyat el jugador 1`, el text no cabia bé en una sola línia. Per posar-lo en línies separades vam provar a posar el text amb el caràcter `\n`, però pygame no l'interpreta automàticament. Vam fer una recerca per trobar una solució. Per solucionar-ho, vam dividir el missatge en una llista de línies amb `message.split("\n")`, vam calcular l'alçada total del bloc i vam centrar cada línia individualment.
 
 ### Bloqueig inicial quan comença la màquina
 Com el bucle principal `main()` utilitza `pygame.event.wait()`, el programa queda aturat fins que arribi un clic del ratolí. Si l'atzar decidia que començava la màquina, aquesta no tirava fins que l'usuari feia clic. Ho vam solucionar utilitzant la comprovació `if vs_machine and current_player == 2:` just abans d'entrar al bucle principal. Això fa que la màquina executi el seu primer moviment i passi el torn al jugador 1, aleshores entra en el bucle `while running`.
 
 ### Alteració del tauler real durant les simulacions de `choose_smart_move()`
-Per saber si la màquina podia guanyar, bloquejar l'altre jugador o que no fos molt fàcil guanyar-la, provàvem de col·locar fitxes temporalment dins de la matriu `board`. Si ens oblidàvem de netejar la posició provada, el tauler real quedava modificat amb fitxes que no s'havien tirat. La solució va ser assegurar-nos de restaurar sempre la casella a `0` inmediatament després de cridar `check_winner()`
+Per saber si la màquina podia guanyar, bloquejar l'altre jugador o que no fos molt fàcil guanyar-la, provàvem de col·locar fitxes temporalment dins de la matriu `board`. Si ens oblidàvem de netejar la posició provada, el tauler real quedava modificat amb fitxes que no s'havien tirat. La solució va ser assegurar-nos de restaurar sempre la casella a `0` immediatament després de cridar `check_winner()`
 
 
 
@@ -81,7 +81,7 @@ Hem implementat algunes millores opcionals tant dins del joc en si, (lògica i b
 
 ### IA avançada (Funció `choose_smart_move`)
 Més enllà de guanyar quan té l'oportunitat o bloquejar l'humà, hem afegit dues característiques més:
-- Filtre de columnes segures (`safe_cols`): Abans de tirar, la màquina simula la seva jugada i comprova si la casella superior on fa la jugada (`row - 1`) permetria a l'humà fer un 4 en ratlla inmediatament després de la seva jugada. Si es així, descarta aquella columna. (sempre que hi hagi altres opcions disponibles)  
+- Filtre de columnes segures (`safe_cols`): Abans de tirar, la màquina simula la seva jugada i comprova si la casella superior on fa la jugada (`row - 1`) permetria a l'humà fer un 4 en ratlla immediatament després de la seva jugada. Si es així, descarta aquella columna. (sempre que hi hagi altres opcions disponibles)  
 - Prioritat al centre: Entre les columnes segures, calcula la distància respecte a la columna central (l'índex de la columna central és `len(board[0]) // 2` i la distància és `abs(col - center)`) i tria la més propera al centre per poder connectar 4 més fàcilment.
 
 ### Missatge al final de la partida amb `show_message()` i temps d'espera
@@ -94,7 +94,7 @@ Com hem mencionat anteriorment a [Implementació de decisions importants](https:
 Al començament de `main()`, el programa utilitza `randint(1,2)` per decidir quin jugador (o màquina) comença la partida.
 
 ### Configurar ràpidament amb els valors per defecte
-Reutilitzant `read_int_in_range_w_default()` del Lab 2, l'usuari pot prémer `ENTER` a qualsevol pregunta del menú inicial per acceptar les opcions predeterminades sense haver d'introduïr números manualment.
+Reutilitzant `read_int_in_range_w_default()` del Lab 2, l'usuari pot prémer `ENTER` a qualsevol pregunta del menú inicial per acceptar les opcions predeterminades sense haver d'introduir números manualment.
 
 ### Elegància de l'informe `README`
 Per entregar un informe del lab més ordenat i bonic visualment hem decidit implementar diversos formats amb `Markdown` de GitHub:
