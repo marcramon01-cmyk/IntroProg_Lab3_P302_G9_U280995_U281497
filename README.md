@@ -10,9 +10,9 @@ Encara que la majoria de coses les hem fet consultant-nos l'un al altre constant
 
 
 # Visió general del projecte
-- L'objectiu del projecte és col·locar 4 fitxes consecutives del mateix color en una mateixa línia, que pot ser tan horitzontal com vertical com diagonal. El nostre joc presenta dues  modalitats: jugar contra  un altre jugador o contra la màquina (amb diferents dificultats: bàsic i intel·ligent).
+L'objectiu del projecte és col·locar 4 fitxes consecutives del mateix color en una mateixa línia, que pot ser tan horitzontal com vertical com diagonal. El nostre joc presenta dues  modalitats: jugar contra  un altre jugador o contra la màquina (amb diferents dificultats: bàsic i intel·ligent).
 
-- El codi s’organitza separant la lògica del joc de la representació gràfica. La lògica es representa en una matriu 6x7 (a la variable `board`) i la vista funciona amb la llibreria `pygame`. 
+El codi s’organitza separant la lògica del joc de la representació gràfica. La lògica es representa en una matriu 6x7 (a la variable `board`) i la vista funciona amb la llibreria `pygame`. 
 
 El joc comença a `main()` cridant `get_config()` per demanar a l’usuari la configuració desitjada. A continuació, es crea el tauler buit amb la funció `create_board()`, es decideix a l’atzar qui comença (`randint(1,2)`) i s’inicialitza la finestra del joc. Dins del bucle principal `while running`, `main()` gestiona els clics del ratolí i comprova cada jugada amb `apply_move()`, alternant torns, i mostra el resultat amb `show_message()`
 
