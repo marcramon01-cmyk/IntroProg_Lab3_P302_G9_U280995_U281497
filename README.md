@@ -1,6 +1,12 @@
 # Equip i contribucions
+Encara que la majoria de coses les hem fet consultant-nos l'un al altre constantment, aqui desglossarem més concretament el que hem fet cadascun. No apuntem les funcions reutilitzades del Lab 2, només les que hem creat / adaptat en aquest lab.
 ### Integrant 1: Marc Ramon Diaz (u280995): 
+- Funcions `create_board()`, `get_free_row()`, `is_board_full()`, `check_winner()`, `get_valid_columns()`, `choose_dumb_move()`, `choose_smart_move()`
+- 1/2 Informe
 ### Integrant 2: Iker Vidal Miró (u281497): 
+- Funcions `get_config()`, `change_colors()`, `show_message()` `apply_move()`
+- Estructura del bucle `main()`
+- 1/2 Informe 
 
 
 # Visió general del projecte
@@ -43,7 +49,7 @@ Ara bé, per detectar els empats hem creat `is_board_full()`, que comprova si la
 
 Per últim, la funció més important d'aquest apartat és `check_winner()`, que comprova si un jugador té quatre fitxes consecutives, és a dir, que ha guanyat. Per fer-ho, recorre el tauler i comprova les quatre direccions possibles: horitzontal, vertical, diagonal ascendent i diagonal descendent. Si troba una combinació de quatre fitxes del mateix jugador, retorna `True`; en cas contrari, retorna `False`.
 
-Pel que fa la part d'estratègia de la màquina, hem implementat dues estratègies diferents que pugui escollir l'usuari en funció de la dificultat que vulgui. La primera és `choose_dumb_move()` que selecciona una columa aleàtoria d'entre totes les que tenen un espai (a 0), i per arribar a obtenir aquestes columnes hem utilitzat `get_valid_columns()` que al recorrer el taulell descarta les que estiguin plenes. La segona estratègia és `choose_smart_move()` que segueix una estratègia basada en 4 prioritats: guanyar inmediatatament (comprova si hi ha un espai on al introduir una fitxa aconseguiria el 4 en ratlla), bloquejar l'oponent (si un humà pot guanyar en el següent moviment, aquesta intenta bloquejar-lo ocupant aquell espai), evitar regalar la victòria (simula moviments i evita errors que podrien fer guanyar a l'humà), i, finalment, prioritzar el centre (estableix un ordre de preferència en columnes centrals sobre les laterals). 
+Pel que fa la part d'estratègia de la màquina, hem implementat dues estratègies diferents que pugui escollir l'usuari en funció de la dificultat que vulgui. La primera és `choose_dumb_move()` que selecciona una columna aleàtoria d'entre totes les que tenen un espai (a 0), i per arribar a obtenir aquestes columnes hem utilitzat `get_valid_columns()` que al recorrer el taulell descarta les que estiguin plenes. La segona estratègia és `choose_smart_move()` que segueix una estratègia basada en 4 prioritats: guanyar inmediatament (comprova si hi ha un espai on al introduir una fitxa aconseguiria el 4 en ratlla), bloquejar l'oponent (si un humà pot guanyar en el següent moviment, aquesta intenta bloquejar-lo ocupant aquell espai), evitar regalar la victòria (simula moviments i evita errors que podrien fer guanyar a l'humà), i, finalment, prioritzar el centre (estableix un ordre de preferència en columnes centrals sobre les laterals). 
 
 Finalment, pel que fa al bucle `main()`, s'encarrega de coordinar gairebé tota la partida. Primer obté la configuració de l'usuari, crea el tauler i decideix aleatòriament quin jugador comença. Després inicialitza Pygame i dibuixa el tauler.
 Durant el bucle principal, el programa espera els esdeveniments de l'usuari. Quan es fa clic amb el ratolí a la franja superior, el programa identifica la columna seleccionada i intenta aplicar-hi una fitxa.
@@ -66,9 +72,9 @@ Per saber si la màquina podia guanyar, bloquejar l'altre jugador o que no fos m
 
 
 # Testing
-A l'hora de fer el "testing" del codi, hem provat les diferents parts de manera separada i també hem realitzat partides completes per després anar modificant codi, molts cops a l'estil de prova i error; les proves principals han estat:`create_board()`, `check_winner()`,`apply_move()` L'estratègia de la màquina ha sigut la que més hem hagut de probar al Visual Studio Code, ja que costava interpretar com anava cada cosa.
+A l'hora de fer el "testing" del codi, hem provat les diferents parts de manera separada i també hem realitzat partides completes per després anar modificant codi, molts cops a l'estil de prova i error; les proves principals han estat:`create_board()`, `check_winner()`,`apply_move()` L'estratègia de la màquina ha sigut la que més hem hagut de provar al Visual Studio Code, ja que costava interpretar com anava cada cosa.
 
-També, per si de cas, hem tornat a fer proves amb les funcions de configuració reutilitzades com `get_config`, `read_int_in_range_w_default`, `read_color` introduïnt valors fora de l'interval, negatius o caràcters diferents. Així hem pogut comprovar que funciona correctament, sense errors.
+També, per si de cas, hem tornat a fer proves amb les funcions de configuració reutilitzades com `get_config`, `read_int_in_range_w_default`, `read_color` introduint valors fora de l'interval, negatius o caràcters diferents. Així hem pogut comprovar que funciona correctament, sense errors.
 
 # Funcions opcionals
 Hem implementat algunes millores opcionals tant dins del joc en si, (lògica i bucle principal) i alguns canvis de format en aquest informe `readme`:
@@ -80,7 +86,7 @@ Més enllà de guanyar quan té l'oportunitat o bloquejar l'humà, hem afegit du
 
 ### Missatge al final de la partida amb `show_message()` i temps d'espera
 Al bucle `main()` hem afegit algunes pauses controlades amb `pygame.time.wait()`:
-- Pausa de 500 ms (0,5 segons) abans de la jugada de la màquina, perquè es la seva jugada es noti natural i no d'un robot instantani.
+- Pausa de 500 ms (0,5 segons) abans de la jugada de la màquina, perquè la seva jugada sembli natural i no d'un robot instantani.
 - Pausa de 2,5 segons quan s'acaba la partida per veure la jugada guanyadora.  
 Com hem mencionat anteriorment a [Implementació de decisions importants](https://github.com/marcramon01-cmyk/IntroProg_Lab3_P302_G9_U280995_U281497/tree/main#funci%C3%B3-show_message-adaptaci%C3%B3), després d'aquesta última pausa, amb la funció `show_message()` es mostra un missatge centrat a la pantalla anunciant qui ha guanyat o si hi ha hagut un empat.
 
@@ -88,11 +94,11 @@ Com hem mencionat anteriorment a [Implementació de decisions importants](https:
 Al començament de `main()`, el programa utilitza `randint(1,2)` per decidir quin jugador (o màquina) comença la partida.
 
 ### Configurar ràpidament amb els valors per defecte
-Reutilitzant `read_int_in_range_w_default()` del Lab 2, l'usuari pot prèmer `ENTER` a qualsevol pregunta del menú inicial per acceptar les opcions predeterminades sense haver d'introduïr números manualment.
+Reutilitzant `read_int_in_range_w_default()` del Lab 2, l'usuari pot prémer `ENTER` a qualsevol pregunta del menú inicial per acceptar les opcions predeterminades sense haver d'introduïr números manualment.
 
 ### Elegància de l'informe `README`
 Per entregar un informe del lab més ordenat i bonic visualment hem decidit implementar diversos formats amb `Markdown` de GitHub:
-- En noms de funcions, tecles i outputs de codi hem decidit utilitzar el format de codi en línia, posant el text que volíem en cometes invertides (``)  
+- En noms de funcions, tecles i outputs de codi hem decidit utilitzar el format de codi en línia, posant el text que volíem en cometes invertides (\` \`)  
 Exemple: read_int_in_range_w_default --> `read_int_in_range_w_default`  
 Així queda un informe on es distingeix més fàcilment els noms de funcions i el text redactat en si.
 
@@ -101,4 +107,6 @@ Així queda un informe on es distingeix més fàcilment els noms de funcions i e
 - També hem decidit posar hiperlinks com [aquest](https://github.com/marcramon01-cmyk/IntroProg_Lab3_P302_G9_U280995_U281497#visi%C3%B3-general-del-projecte), per redirigir a altres parts de l’informe fent clic a sobre.
 
 # Utilització d'eines d'IA
-L'únic ús que la IA que hem fet en aquest treball ha sigut al final, ja que acostumem a treballar sense posar comentaris al costat, com vam fer en l'anterior lab. Li hem passat el codi a la eina ChatGPT i, després de revisar nosaltres el codi i afegir la majoria de comentaris, vam preguntar-li si ens suggeria posar algun comentari més.
+L'únic ús que la IA que hem fet en aquest treball ha sigut al final en dues ocasions. 
+- Nosaltres estem acostumats a treballar sense posar comentaris al costat, com vam fer a l'anterior lab. Li hem passat el codi a la eina ChatGPT i, després de revisar nosaltres el codi i afegir la majoria de comentaris, vam preguntar-li si ens suggeria posar algun comentari més.
+- Al final, li hem passat l'informe a ChatGPT perquè ens detectés si ens havíem deixat alguna paraula mal escrita o algun error ortogràfic.  
